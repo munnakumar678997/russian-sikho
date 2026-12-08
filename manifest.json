@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "रशियन सीखो",
- "short_name": "रशियन",
- "description": "रोज़ 5 शब्द, रशियन बोलना सीखो",
+ "name": "भाषा सीखो",
+ "short_name": "भाषा सीखो",
+ "description": "रशियन, बांग्ला और चीनी बोलना सीखो, रोज़ 5 शब्द",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
