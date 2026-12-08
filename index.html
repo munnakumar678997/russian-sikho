@@ -44,6 +44,8 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .ib{width:48px;height:48px;border-radius:15px;border:0;background:var(--lg,#4f46e5);color:#fff;font-size:24px;font-weight:700;padding:0;margin-left:auto;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}.ib:active{transform:scale(.94)}
 .how{display:flex;align-items:center;gap:10px;margin-top:calc(10px + env(safe-area-inset-top));padding:8px 10px 8px 12px}.how .hl{flex:1;min-width:0}.how .ht{font-weight:700;font-size:15px;color:var(--tx);margin-bottom:3px}
 .sw{top:12px;right:12px;background:#fff;color:var(--lg,#4f46e5);border-radius:24px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ib{display:grid;place-items:center;line-height:0}.ib svg{display:block}
+.lw{display:flex;flex-direction:column;gap:8px;min-height:calc(100dvh - 94px)}.lw .how{margin-top:calc(20px + env(safe-area-inset-top));margin-bottom:4px}.cs{flex:1;display:flex;flex-direction:column;gap:8px}.cs .card{flex:1;margin-top:0}
 .res{text-align:center;margin-top:48px}.res .e{font-size:56px}.res h2{margin:6px 0;font-size:20px}
 </style></head><body><div id="app"></div>
 <script>
@@ -179,8 +181,13 @@ const $=q=>document.querySelector(q),A=$('#app');
 let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{};
 if(S.d&&!S.p)S={lang:'ru',p:{ru:{d:S.d,r:S.r}}};S.p=S.p||{};
 const save=()=>{try{localStorage.setItem('ru2',JSON.stringify({lang:S.lang,p:S.p}))}catch(e){}};
-function sel(l){L=l;S.lang=l;S.p[l]=S.p[l]||{d:{},r:{}};S.d=S.p[l].d;S.r=S.p[l].r;W=D[l].w;document.documentElement.style.setProperty('--lg',D[l].a);try{document.querySelector('meta[name=theme-color]').content=D[l].a}catch(e){}save()}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(D[L].c.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
+function sel(l){L=l;S.lang=l;S.p[l]=S.p[l]||{d:{},r:{}};S.d=S.p[l].d;S.r=S.p[l].r;W=D[l].w;setTimeout(warm,0);document.documentElement.style.setProperty('--lg',D[l].a);try{document.querySelector('meta[name=theme-color]').content=D[l].a}catch(e){}save()}
+let VO=null;const WM={};
+function pickVoice(){try{const c=D[L].c,p=c.slice(0,2),vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(p));VO=vs.find(v=>v.lang.replace('_','-')==c&&v.localService)||vs.find(v=>v.localService)||vs.find(v=>v.lang.replace('_','-')==c)||vs[0]||null}catch(e){}}
+function warm(){try{if(!L)return;speechSynthesis.getVoices();pickVoice();if(!WM[L]){WM[L]=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang=D[L].c;if(VO)u.voice=VO;speechSynthesis.speak(u)}}catch(e){}}
+try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sp,.pill'))warm()},{passive:true});
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=.8;if(!VO)pickVoice();if(VO)u.voice=VO;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s]/gu,'').trim();
 function lev(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
 const same=(a,b)=>{a=norm(a);b=norm(b);return !!a&&((b.length>1&&a.includes(b))||1-lev(a,b)/Math.max(a.length,b.length)>=(L=='zh'?.6:.7))};
@@ -195,7 +202,8 @@ tm=setTimeout(()=>{try{r.abort()}catch(e){}f(false,'','no-speech')},9000);r.star
 function openChrome(){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
 const mm=t=>{const p=t.split(', ');return `<b class="m1">${p[0]}</b>`+(p.length>1?', <b>'+p.slice(1).join(', ')+'</b>':'')};
-const hdr=(t,b)=>`<div class="top"><div class="tt">${t}</div><button class="ib" onclick="${b}">←</button></div>`;
+const AR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const hdr=(t,b)=>`<div class="top"><div class="tt">${t}</div><button class="ib" onclick="${b}">${AR}</button></div>`;
 const bar=(l,r)=>`<div class="bar"><div class="in">${l}${r}</div></div>`;
 function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]} <span class="hg">· ${w[2]}</span></div><div class="mn">मतलब: ${mm(w[3])}</div><div class="hg">English: ${mm(w[4])}</div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
 const tk=l=>ids(l).reduce((a,i)=>a+Math.min(S.r[i]||0,5),0);
@@ -204,7 +212,7 @@ let h=`<div class="hero" style="background:linear-gradient(135deg,${g.g})"><butt
 for(let l=0;l<8;l++){const o=l==0||S.d[l-1],t=tk(l);h+=`<div class="ls ${o?'':'lk'}" ${o?`onclick="learn(${l})"`:''}><div class="num ${S.d[l]?'dn':''}">${S.d[l]?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${t}/25 टिक</small><div class="pb s"><i style="width:${t*4}%"></i></div></div><span class="ch">›</span></div>`}
 A.innerHTML=h}
 function pick(){A.innerHTML=(S.lang?hdr('भाषा चुनिए','home()'):'<div class="pk"><h1>🌍 भाषा सीखो</h1></div>')+`<p class="hg" style="margin:6px 2px 0">आप कौन सी भाषा सीखना चाहते हैं?</p>`+Object.keys(D).map(k=>{const dn=Object.keys((S.p[k]||{d:{}}).d).length;return `<button class="lg" onclick="sel('${k}');home()"><span class="fl">${D[k].f}</span><span class="tx"><b>${D[k].n}</b><small>${D[k].w[0][0]} · 8 सबक · ${dn}/8 पूरे</small></span><span class="ch">›</span></button>`}).join('')}
-function learn(l){A.innerHTML=`<div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div class="st"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div class="st"><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><button class="ib" onclick="home()">←</button></div>`+ids(l).map(card).join('')+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
+function learn(l){warm();A.innerHTML=`<div class="lw"><div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div class="st"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div class="st"><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><button class="ib" onclick="home()">${AR}</button></div><div class="cs">`+ids(l).map(card).join('')+`</div></div>`+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
 function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
 function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);
 const i=l*5+k,n=S.r[i]||0,w=W[i];S.r[i]=n;
