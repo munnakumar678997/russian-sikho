@@ -2,7 +2,7 @@
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2563eb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<title>रशियन सीखो</title>
+<title>भाषा सीखो</title>
 <style>
 :root{--m1:#15803d;--bg:#f3f5fb;--card:#fff;--tx:#111827;--mu:#6b7280;--ac:#2563eb;--ac2:#e8efff;--ok:#16a34a;--ok2:#dcfce7;--bad:#dc2626;--bad2:#fee2e2;--bd:#e5e7eb}
 @media(prefers-color-scheme:dark){:root{--m1:#4ade80;--bg:#0b0f19;--card:#151b29;--tx:#f3f4f6;--mu:#9ca3af;--ac:#5b8cff;--ac2:#1d2a4a;--ok2:#12331f;--bad2:#3a1618;--bd:#263045}}
@@ -11,7 +11,7 @@
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;background:var(--bg)}
 .ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;padding:0}.tt{font-weight:700;font-size:15px}
 button{font:inherit;border:0;cursor:pointer;color:inherit}
-.hero{margin-top:calc(10px + env(safe-area-inset-top));padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.hero{position:relative;margin-top:calc(10px + env(safe-area-inset-top));padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
 .hero h1{margin:2px 0;font-size:20px}.hero p{margin:0 0 10px;opacity:.9;font-size:13px}.hero small{opacity:.9;font-size:12px}
 .pb{height:6px;background:rgba(127,127,127,.25);border-radius:9px;overflow:hidden;margin:5px 0}.pb i{display:block;height:100%;background:#22c55e;border-radius:9px;transition:width .4s}.pb.s{height:4px}
 .ls{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
@@ -23,7 +23,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .sp{width:38px;height:38px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:17px;padding:0;flex:none}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .bar .in{max-width:480px;margin:auto;display:flex;gap:8px}
-.b{flex:1;padding:11px 10px;border-radius:11px;background:var(--ac);color:#fff;font-weight:600;font-size:14px}.b.bg{flex:0 0 34%;background:transparent;border:1.5px solid var(--bd);color:var(--tx)}.b.rd{flex:0 0 34%;background:var(--bad2);color:var(--bad)}.b:disabled{opacity:.35}
+.b{flex:1;padding:11px 10px;border-radius:11px;background:var(--ac);color:#fff;font-weight:600;font-size:14px}.b.bg{flex:1;background:transparent;border:1.5px solid var(--bd);color:var(--tx)}.b.rd{flex:1;background:var(--bad2);color:var(--bad)}.b:disabled{opacity:.35}
 .steps{display:flex;gap:5px;margin:0 0 8px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--bd)}.steps i.d{background:var(--ok)}.steps i.c{background:var(--ac)}
 .big{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 12px;text-align:center}.big .ru{font-size:26px}.big .pr{font-size:17px}.pill{margin-top:10px;background:var(--ac2);color:var(--ac);border-radius:30px;padding:8px 16px;font-weight:600;font-size:13px}
 .ticks{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}.t{width:32px;height:32px;border:2px solid var(--bd);border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff}.t.on{background:var(--ok);border-color:var(--ok)}
@@ -36,10 +36,18 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .opt .ic{width:26px;height:26px;border-radius:50%;display:none;place-items:center;color:#fff;font-weight:700;flex:none}
 .opt.good{border-color:var(--ok);background:var(--ok2)}.opt.good .ic{display:grid;background:var(--ok)}.opt.bad{border-color:var(--bad);background:var(--bad2)}.opt.bad .ic{display:grid;background:var(--bad)}.opt:disabled:not(.good):not(.bad){opacity:.5}
 .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;display:none}.fb.ok{display:block;background:var(--ok2);color:var(--ok)}.fb.no{display:block;background:var(--bad2)}
+.sw{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.22);color:#fff;border-radius:20px;padding:6px 12px;font-size:12px}
+.lg{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:10px}.fl{font-size:34px}.lg .tx{flex:1}.lg b{font-size:17px}.lg small{display:block;color:var(--mu);margin-top:2px;font-size:12.5px}.pk{margin-top:calc(22px + env(safe-area-inset-top))}.pk h1{margin:0;font-size:22px}
+.how{background:var(--ac2);border-radius:10px;padding:6px 10px;margin-bottom:2px;font-size:12.5px;line-height:1.75}.how div{display:flex;align-items:center;gap:8px}.how i{width:18px;height:18px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}.how b{color:var(--ac)}
+.card{padding:8px 12px;margin-top:6px}.card .ru{font-size:18px;line-height:1.2}.card .pr{font-size:14.5px}.card .mn{font-size:12.5px;margin-top:3px}.card .hg{font-size:12px;line-height:1.3}.card .sp{width:36px;height:36px}
+
+.ib{width:48px;height:48px;border-radius:15px;border:0;background:var(--lg,#4f46e5);color:#fff;font-size:24px;font-weight:700;padding:0;margin-left:auto;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}.ib:active{transform:scale(.94)}
+.how{display:flex;align-items:center;gap:10px;margin-top:calc(10px + env(safe-area-inset-top));padding:8px 10px 8px 12px}.how .hl{flex:1}.how .ht{font-weight:700;font-size:15px;color:var(--tx);margin-bottom:3px}
+.sw{top:12px;right:12px;background:#fff;color:var(--lg,#4f46e5);border-radius:24px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .res{text-align:center;margin-top:48px}.res .e{font-size:56px}.res h2{margin:6px 0;font-size:20px}
 </style></head><body><div id="app"></div>
 <script>
-const W=[
+const RU=[
 ['Привет','प्रिवेत','privet','हेलो, हाय, नमस्ते (दोस्तों से)','Hello, Hi'],
 ['Здравствуйте','ज़्द्रास्तवुय्ते','zdrastvuyte','नमस्ते, नमस्कार, प्रणाम (औपचारिक)','Hello, Good day (formal)'],
 ['Спасибо','स्पासीबा','spaseeba','धन्यवाद, शुक्रिया, थैंक्यू','Thank you, Thanks'],
@@ -80,31 +88,120 @@ const W=[
 ['Завтра','ज़ाव्त्रा','zavtra','कल (आने वाला), आने वाला कल','Tomorrow'],
 ['Хорошо','खराशो','khorasho','ठीक है, अच्छा, ओके, बढ़िया','OK, Good, Fine'],
 ['Понятно','पन्यात्ना','ponyatna','समझ गया, ठीक है, समझ आया','Understood, I see, Got it']];
+const MN=RU.map(w=>[w[3],w[4]]);
+const BN=[
+['হ্যালো','ह्यालो','hyalo'],
+['আসসালামু আলাইকুম','अस्सलामु अलैकुम','assalamu alaikum','नमस्ते, सलाम (औपचारिक अभिवादन)','Hello, Peace be upon you (formal)'],
+['ধন্যবাদ','धोन्नोबाद','dhonnobad'],
+['দয়া করে','दोया कोरे','doya kore','प्लीज़, कृपया','Please'],
+['মাফ করবেন','माफ़ कोरबेन','maf korben'],
+['হ্যাঁ','ह्याँ','hyan'],
+['না','ना','na'],
+['আমি বুঝিনি','आमि बुझिनि','ami bujhini'],
+['আবার বলুন','आबार बोलून','abar bolun'],
+['আমার নাম','आमार नाम','amar nam'],
+['আমার খিদে পেয়েছে','आमार खिदे पेयेछे','amar khide peyeche'],
+['পানি','पानि','pani'],
+['রুটি','रूटि','ruti'],
+['চা','चा','cha'],
+['ভাত','भात','bhat'],
+['মাংস','मांगशो','mangsho'],
+['মাংস ছাড়া','मांगशो छाड़ा','mangsho chhara'],
+['সুস্বাদু','शुस्वादु','shushwadu'],
+['টয়লেট কোথায়','टॉयलेट कोथाय','toilet kothay'],
+['সাহায্য করুন','शाहाय्यो कोरुन','shahajjo korun'],
+['বামে','बामे','bame'],
+['ডানে','डाने','dane'],
+['সোজা','शोजा','shoja'],
+['কোথায়','कोथाय','kothay'],
+['আমি অসুস্থ','आमि ओशुस्थो','ami oshustho'],
+['কত টাকা','कोतो टाका','koto taka'],
+['দামি','दामि','dami'],
+['সস্তা','शोस्ता','shosta'],
+['টাকা','टाका','taka'],
+['নগদ','नोगोद','nogod'],
+['কার্ড','कार्ड','card'],
+['কাজ','काज','kaj'],
+['আমি কাজ করি','आमि काज कोरि','ami kaj kori'],
+['মালিক','मालिक','malik'],
+['বেতন','बेतोन','beton'],
+['কখন','कोखोन','kokhon'],
+['আজ','आज','aj'],
+['আগামীকাল','आगामीकाल','agamikal'],
+['ঠিক আছে','ठिक आछे','thik ache'],
+['বুঝেছি','बुझेछि','bujhechi']];
+const ZH=[
+['你好','नी हाओ','ni hao'],
+['您好','निन हाओ','nin hao'],
+['谢谢','श्ये श्ये','xie xie'],
+['请','छिंग','qing','प्लीज़, कृपया (आइए)','Please'],
+['不好意思','बू हाओ यी स','bu hao yisi','माफ़ कीजिए, सॉरी, एक्सक्यूज़ मी','Excuse me, Sorry'],
+['对','दुई','dui'],
+['不是','बू शी','bu shi'],
+['我不懂','वो बू दोंग','wo bu dong'],
+['请再说一遍','छिंग ज़ाई शुओ यी बियेन','qing zai shuo yi bian'],
+['我叫','वो ज्याओ','wo jiao'],
+['我饿了','वो अ ले','wo e le'],
+['水','शुई','shui'],
+['面包','म्येन बाओ','mian bao'],
+['茶','छा','cha'],
+['米饭','मी फ़ान','mi fan'],
+['肉','रोउ','rou'],
+['不吃肉','बू छ रोउ','bu chi rou','मांस नहीं खाता, शाकाहारी, वेज','I do not eat meat, Vegetarian'],
+['好吃','हाओ छ','hao chi'],
+['厕所在哪里','चे सुओ ज़ाई ना ली','ce suo zai na li'],
+['帮帮我','बांग बांग वो','bang bang wo'],
+['左边','ज़ुओ बियेन','zuo bian'],
+['右边','यो बियेन','you bian'],
+['直走','ज्ह ज़ोउ','zhi zou'],
+['哪里','ना ली','na li'],
+['我不舒服','वो बू शू फ़ु','wo bu shu fu'],
+['多少钱','दुओ शाओ छ्येन','duo shao qian'],
+['贵','गुई','gui'],
+['便宜','प्येन यी','pianyi'],
+['钱','छ्येन','qian'],
+['现金','श्येन जिन','xian jin'],
+['卡','खा','ka'],
+['工作','गोंग ज़ुओ','gong zuo'],
+['我工作','वो गोंग ज़ुओ','wo gong zuo'],
+['老板','लाओ बान','lao ban'],
+['工资','गोंग ज़ी','gong zi'],
+['什么时候','शेन मे शी होउ','shenme shihou'],
+['今天','जिन त्येन','jin tian'],
+['明天','मिंग त्येन','ming tian'],
+['好的','हाओ दे','hao de'],
+['明白了','मिंग बाई ले','ming bai le']];
+const mk=a=>a.map((x,i)=>[x[0],x[1],x[2],x[3]||MN[i][0],x[4]||MN[i][1]]);
+const D={ru:{n:'रशियन',f:'🇷🇺',c:'ru-RU',w:RU,g:'#1d4ed8,#7c3aed',a:'#4f46e5'},bn:{n:'बांग्ला',f:'🇧🇩',c:'bn-BD',w:mk(BN),g:'#047857,#0d9488',a:'#059669'},zh:{n:'चीनी',f:'🇨🇳',c:'zh-CN',w:mk(ZH),g:'#b91c1c,#ea580c',a:'#dc2626'}};
+let L,W;
 const T=['नमस्ते और शुक्रिया','हाँ, ना, समझना','खाना','खाना, बाथरूम, मदद','रास्ता और तबीयत','पैसे और दाम','कार्ड और काम','समय और जवाब'];
 const $=q=>document.querySelector(q),A=$('#app');
-let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{d:{},r:{}};
-const save=()=>{try{localStorage.setItem('ru2',JSON.stringify(S))}catch(e){}};
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ru'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
-const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z ]/g,'').trim();
+let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{};
+if(S.d&&!S.p)S={lang:'ru',p:{ru:{d:S.d,r:S.r}}};S.p=S.p||{};
+const save=()=>{try{localStorage.setItem('ru2',JSON.stringify({lang:S.lang,p:S.p}))}catch(e){}};
+function sel(l){L=l;S.lang=l;S.p[l]=S.p[l]||{d:{},r:{}};S.d=S.p[l].d;S.r=S.p[l].r;W=D[l].w;document.documentElement.style.setProperty('--lg',D[l].a);try{document.querySelector('meta[name=theme-color]').content=D[l].a}catch(e){}save()}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(D[L].c.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s]/gu,'').trim();
 function lev(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
-const same=(a,b)=>{a=norm(a);b=norm(b);return a&&1-lev(a,b)/Math.max(a.length,b.length)>=.7};
+const same=(a,b)=>{a=norm(a);b=norm(b);return !!a&&((b.length>1&&a.includes(b))||1-lev(a,b)/Math.max(a.length,b.length)>=(L=='zh'?.6:.7))};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen(word,cb){let done=0,tm;const f=(a,b,c)=>{if(!done){done=1;clearTimeout(tm);cb(a,b,c)}};
-let r;try{r=new SR();r.lang='ru-RU';r.maxAlternatives=5;
+let r;try{r=new SR();r.lang=D[L].c;r.maxAlternatives=5;
 r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript);f(a.some(x=>same(x,word)),a[0])};
 r.onerror=e=>f(false,'',e.error);r.onend=()=>f(false,'','');r.onnomatch=()=>f(false,'','');
 tm=setTimeout(()=>{try{r.abort()}catch(e){}f(false,'','')},8000);r.start()}catch(e){f(false,'','x')}}
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
 const mm=t=>{const p=t.split(', ');return `<b class="m1">${p[0]}</b>`+(p.length>1?', <b>'+p.slice(1).join(', ')+'</b>':'')};
-const hdr=(t,b)=>`<div class="top"><button class="ib" onclick="${b}">←</button><div class="tt">${t}</div></div>`;
+const hdr=(t,b)=>`<div class="top"><div class="tt">${t}</div><button class="ib" onclick="${b}">←</button></div>`;
 const bar=(l,r)=>`<div class="bar"><div class="in">${l}${r}</div></div>`;
-function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">मतलब: ${mm(w[3])}<div class="hg">English: ${mm(w[4])}</div></div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
+function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]} <span class="hg">· ${w[2]}</span></div><div class="mn">मतलब: ${mm(w[3])}</div><div class="hg">English: ${mm(w[4])}</div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
 const tk=l=>ids(l).reduce((a,i)=>a+Math.min(S.r[i]||0,5),0);
-function home(){const dn=Object.keys(S.d).length;
-let h=`<div class="hero"><div style="font-size:34px">🇷🇺</div><h1>रशियन सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे</small></div>`;
+function home(){const dn=Object.keys(S.d).length,g=D[L];
+let h=`<div class="hero" style="background:linear-gradient(135deg,${g.g})"><button class="sw" onclick="pick()">🌍 भाषा बदलें</button><div style="font-size:30px">${g.f}</div><h1>${g.n} सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे</small></div>`;
 for(let l=0;l<8;l++){const o=l==0||S.d[l-1],t=tk(l);h+=`<div class="ls ${o?'':'lk'}" ${o?`onclick="learn(${l})"`:''}><div class="num ${S.d[l]?'dn':''}">${S.d[l]?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${t}/25 टिक</small><div class="pb s"><i style="width:${t*4}%"></i></div></div><span class="ch">›</span></div>`}
 A.innerHTML=h}
-function learn(l){A.innerHTML=hdr(`सबक ${l+1}: ${T[l]}`,'home()')+`<div class="chip">① हर शब्द पर 🔊 दबाकर सुनिए<br>② फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div>`+ids(l).map(card).join('')+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
+function pick(){A.innerHTML=(S.lang?hdr('भाषा चुनिए','home()'):'<div class="pk"><h1>🌍 भाषा सीखो</h1></div>')+`<p class="hg" style="margin:6px 2px 0">आप कौन सी भाषा सीखना चाहते हैं?</p>`+Object.keys(D).map(k=>{const dn=Object.keys((S.p[k]||{d:{}}).d).length;return `<button class="lg" onclick="sel('${k}');home()"><span class="fl">${D[k].f}</span><span class="tx"><b>${D[k].n}</b><small>${D[k].w[0][0]} · 8 सबक · ${dn}/8 पूरे</small></span><span class="ch">›</span></button>`}).join('')}
+function learn(l){A.innerHTML=`<div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><button class="ib" onclick="home()">←</button></div>`+ids(l).map(card).join('')+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
 function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
 function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);
 const i=l*5+k,n=S.r[i]||0,w=W[i];S.r[i]=n;
@@ -120,7 +217,7 @@ function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();prac(l,k);if(S.r[i]>
 function quiz(l,q,sc){if(q>4){const p=sc>=4;if(p){S.d[l]=1;save()}
 A.innerHTML=`<div class="res"><div class="e">${p?'🎉':'💪'}</div><h2>${p?'शाबाश!':'थोड़ी और मेहनत'}</h2><p class="hg">स्कोर ${sc}/5 ${p?'· अगला सबक खुल गया':'· पास होने के लिए 4 सही चाहिए'}</p></div>`+bar(`<button class="b bg" onclick="learn(${l})">दोबारा सीखो</button>`,`<button class="b" onclick="home()">${p?'आगे ➜':'होम'}</button>`);return}
 const i=l*5+q;let o=[i];while(o.length<4){const x=Math.floor(Math.random()*(l+1)*5);if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
-A.innerHTML=hdr(`परीक्षा ${q+1}/5`,`learn(${l})`)+`<div class="pb"><i style="width:${q*20}%"></i></div><div class="qc"><small>इसका रशियन क्या है?</small><div class="qt">${mm(W[i][3])}</div><small>English: ${mm(W[i][4])}</small></div>`+
+A.innerHTML=hdr(`परीक्षा ${q+1}/5`,`learn(${l})`)+`<div class="pb"><i style="width:${q*20}%"></i></div><div class="qc"><small>इसका ${D[L].n} शब्द क्या है?</small><div class="qt">${mm(W[i][3])}</div><small>English: ${mm(W[i][4])}</small></div>`+
 o.map((x,n)=>`<button class="opt" id="o${x}" onclick="ans(${l},${q},${sc},${x},${i})"><span class="lt">${'ABCD'[n]}</span><span class="tx"><b>${W[x][0]}</b><small>${W[x][1]} · ${W[x][2]}</small></span><span class="ic"></span></button>`).join('')+`<div class="fb" id="fb"></div>`+
 bar(`<button class="b bg" id="sp" disabled onclick="speak(W[${i}][0])">🔊 सुनो</button>`,`<button class="b" id="nx" disabled onclick="quiz(${l},${q+1},${sc})">आगे ➜</button>`)}
 function ans(l,q,sc,x,i){const ok=x==i;document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
@@ -129,6 +226,6 @@ if(!ok){const w=$('#o'+x);w.classList.add('bad');w.querySelector('.ic').textCont
 const f=$('#fb');f.className='fb '+(ok?'ok':'no');
 f.innerHTML=ok?'✓ बिल्कुल सही!':`आपने चुना <b>${W[x][0]}</b> (${W[x][1]})<br>इसका मतलब है: ${mm(W[x][3])}<br>English: ${mm(W[x][4])}`;
 $('#sp').disabled=false;const n=$('#nx');n.disabled=false;n.setAttribute('onclick',`quiz(${l},${q+1},${sc+(ok?1:0)})`)}
-home();
+S.lang&&D[S.lang]?(sel(S.lang),home()):pick();
 if(typeof navigator!=='undefined'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
