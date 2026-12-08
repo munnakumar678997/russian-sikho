@@ -70,21 +70,24 @@ const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z ]/g,'').tr
 function lev(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
 const same=(a,b)=>{a=norm(a);b=norm(b);return a&&1-lev(a,b)/Math.max(a.length,b.length)>=.7};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function listen(word,cb){const r=new SR();r.lang='ru-RU';r.maxAlternatives=5;
-r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript);cb(a.some(x=>same(x,word)),a[0])};
-r.onerror=e=>cb(false,'',e.error);try{r.start()}catch(e){cb(false,'',1)}}
+function listen(word,cb){let done=0,tm;const f=(a,b,c)=>{if(!done){done=1;clearTimeout(tm);cb(a,b,c)}};
+let r;try{r=new SR();r.lang='ru-RU';r.maxAlternatives=5;
+r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript);f(a.some(x=>same(x,word)),a[0])};
+r.onerror=e=>f(false,'',e.error);r.onend=()=>f(false,'','');r.onnomatch=()=>f(false,'','');
+tm=setTimeout(()=>{try{r.abort()}catch(e){}f(false,'','')},8000);r.start()}catch(e){f(false,'','x')}}
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
 function card(i){const w=W[i];return `<div class="card"><div class="row"><div><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div></div><button class="g spk" onclick="speak(W[${i}][0])">🔊</button></div><div class="mn">मतलब: ${w[3]}</div></div>`}
 function home(){let h='<h1>🇷🇺 रशियन सीखो</h1><p class="hg">रोज़ 5 शब्द: सीखो, बोलो, परीक्षा दो।</p>';
 for(let l=0;l<8;l++){const open=l==0||S.d[l-1];h+=`<div class="card ${open?'':'lk'}"><div class="row"><div><b>सबक ${l+1}</b><div class="hg">${T[l]}</div></div>${S.d[l]?'<span style="color:var(--ok);font-size:24px">✓</span>':''}<button ${open?'':'disabled'} onclick="learn(${l})">${S.d[l]?'दोहराओ':'शुरू'}</button></div></div>`}
 A.innerHTML=h}
-function learn(l){A.innerHTML=`<h1>सबक ${l+1}: ${T[l]}</h1>`+ids(l).map(card).join('')+`<button class="big" onclick="prac(${l},0)">🎤 बोलने का अभ्यास</button><button class="big g" onclick="home()">वापस</button>`}
-function prac(l,k){if(k>4)return quiz(l,0,0);const i=l*5+k,n=S.r[i]||0;S.r[i]=n;
-A.innerHTML=`<div class="hg c">शब्द ${k+1}/5</div>`+card(i)+`<div class="ticks">${[0,1,2,3,4].map(x=>`<div class="t ${x<n?'on':''}">${x<n?'✓':''}</div>`).join('')}</div><div class="msg" id="m">माइक दबाकर बोलिए (${5-n} बार बाकी)</div>`+
-(SR?`<button class="mic" id="mb" onclick="go(${l},${k})">🎤</button>`:`<p class="hg c">इस फ़ोन में माइक जाँच नहीं चलेगी। Chrome में खोलिए। अभी खुद बोलकर नीचे बटन दबाइए।</p><button class="big" onclick="hit(${l},${k})">मैंने सही बोला ✓</button>`)+`<button class="big g" onclick="learn(${l})">वापस</button>`}
+function learn(l){A.innerHTML=`<h1>सबक ${l+1}: ${T[l]}</h1>`+ids(l).map(card).join('')+`<button class="big" onclick="prac(${l},-1)">🎤 बोलने का अभ्यास</button><button class="big g" onclick="rst(${l})">टिक मिटाकर दोबारा शुरू</button><button class="big g" onclick="home()">वापस</button>`}
+function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);const i=l*5+k,n=S.r[i]||0;S.r[i]=n;
+A.innerHTML=`<div class="hg c">शब्द ${k+1}/5</div>`+card(i)+`<div class="ticks">${[0,1,2,3,4].map(x=>`<div class="t ${x<n?'on':''}">${x<n?'✓':''}</div>`).join('')}</div><div class="msg" id="m">${n>=5?'✓ यह शब्द पूरा हुआ':'माइक दबाकर बोलिए ('+(5-n)+' बार बाकी)'}</div>`+
+(n>=5?`<button class="big" onclick="prac(${l},${k+1})">अगला शब्द ➜</button>`:SR?`<button class="mic" id="mb" onclick="go(${l},${k})">🎤</button>`:`<p class="hg c">इस फ़ोन में माइक जाँच नहीं चलेगी। Chrome में खोलिए। अभी खुद बोलकर नीचे बटन दबाइए।</p><button class="big" onclick="hit(${l},${k})">मैंने सही बोला ✓</button>`)+`<button class="big g" onclick="learn(${l})">वापस</button>`}
+function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
 function go(l,k){const m=$('#m'),b=$('#mb');m.textContent='सुन रहा हूँ... बोलिए';b.disabled=true;
-listen(W[l*5+k][0],(ok,t,er)=>{b.disabled=false;if(ok)hit(l,k);else m.innerHTML=er&&er!='no-speech'&&er!='aborted'?'माइक की अनुमति दीजिए ('+er+')':'❌ सुना: '+(t||'कुछ नहीं')+'। 🔊 सुनकर फिर बोलिए'})}
-function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();S.r[i]>=5?prac(l,k+1):prac(l,k)}
+listen(W[l*5+k][0],(ok,t,er)=>{b.disabled=false;if(ok)hit(l,k);else m.innerHTML=er=='not-allowed'||er=='service-not-allowed'?'माइक की अनुमति दीजिए':t?'❌ सुना: '+t+'। 🔊 सुनकर फिर बोलिए':'कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलिए'})}
+function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();prac(l,k);if(S.r[i]>=5)setTimeout(()=>{if($('#m'))prac(l,k+1)},900)}
 function quiz(l,q,sc){if(q>4){const p=sc>=4;if(p){S.d[l]=1;save()}A.innerHTML=`<div class="c"><h1>${p?'🎉 शाबाश!':'फिर कोशिश'}</h1><p>स्कोर: ${sc}/5</p>${p?'<p>सबक पूरा हुआ। अगला सबक खुल गया।</p>':'<p>कम से कम 4 सही चाहिए।</p>'}<button class="big" onclick="${p?'home()':`learn(${l})`}">${p?'आगे':'दोबारा सीखो'}</button></div>`;return}
 const i=l*5+q;let o=[i];while(o.length<4){const x=Math.floor(Math.random()*W.length);if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
 A.innerHTML=`<div class="hg c">परीक्षा ${q+1}/5</div><div class="card c"><div class="hg">इसका रशियन क्या है?</div><div class="ru" style="font-size:22px">${W[i][3]}</div></div>`+o.map(x=>`<button class="opt" onclick="ans(${l},${q},${sc},${x==i?1:0},${i})"><b>${W[x][0]}</b><br><span class="hg">${W[x][1]} · ${W[x][2]}</span></button>`).join('')}
