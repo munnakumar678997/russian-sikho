@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1a56db">
+<meta name="theme-color" content="#2563eb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <title>रशियन सीखो</title>
 <style>
-:root{--bg:#f3f5fb;--card:#fff;--tx:#111827;--mu:#6b7280;--ac:#2563eb;--ac2:#e8efff;--ok:#16a34a;--ok2:#dcfce7;--bad:#dc2626;--bad2:#fee2e2;--bd:#e5e7eb}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0f19;--card:#151b29;--tx:#f3f4f6;--mu:#9ca3af;--ac:#5b8cff;--ac2:#1d2a4a;--ok2:#12331f;--bad2:#3a1618;--bd:#263045}}
+:root{--m1:#15803d;--bg:#f3f5fb;--card:#fff;--tx:#111827;--mu:#6b7280;--ac:#2563eb;--ac2:#e8efff;--ok:#16a34a;--ok2:#dcfce7;--bad:#dc2626;--bad2:#fee2e2;--bd:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--m1:#4ade80;--bg:#0b0f19;--card:#151b29;--tx:#f3f4f6;--mu:#9ca3af;--ac:#5b8cff;--ac2:#1d2a4a;--ok2:#12331f;--bad2:#3a1618;--bd:#263045}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
 #app{max-width:480px;margin:auto;padding:0 12px 84px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;background:var(--bg)}
@@ -19,7 +19,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .num{width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:14px}.num.dn{background:var(--ok);color:#fff}
 .chip{background:var(--ac2);color:var(--ac);border-radius:10px;padding:8px 10px;margin:0 0 4px;font-size:12.5px;line-height:1.5}
 .card{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
-.card .x{flex:1}.ru{font-size:19px;font-weight:700}.pr{font-size:15px;margin-top:1px}.hg{color:var(--mu);font-size:12.5px}.mn{margin-top:4px;font-size:13px;line-height:1.35}
+.card .x{flex:1}.ru{font-size:19px;font-weight:700}.pr{font-size:15px;margin-top:1px}.mn b,.qt b,.fb b{font-weight:700}.mn b.m1,.qt b.m1,.fb b.m1{color:var(--m1)}.hg{color:var(--mu);font-size:12.5px}.mn{margin-top:4px;font-size:13px;line-height:1.35}
 .sp{width:38px;height:38px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:17px;padding:0;flex:none}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .bar .in{max-width:480px;margin:auto;display:flex;gap:8px}
@@ -95,9 +95,10 @@ r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript);f(a.some(x=>same(x
 r.onerror=e=>f(false,'',e.error);r.onend=()=>f(false,'','');r.onnomatch=()=>f(false,'','');
 tm=setTimeout(()=>{try{r.abort()}catch(e){}f(false,'','')},8000);r.start()}catch(e){f(false,'','x')}}
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
+const mm=t=>{const p=t.split(', ');return `<b class="m1">${p[0]}</b>`+(p.length>1?', <b>'+p.slice(1).join(', ')+'</b>':'')};
 const hdr=(t,b)=>`<div class="top"><button class="ib" onclick="${b}">←</button><div class="tt">${t}</div></div>`;
 const bar=(l,r)=>`<div class="bar"><div class="in">${l}${r}</div></div>`;
-function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">मतलब: ${w[3]}<div class="hg">English: ${w[4]}</div></div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
+function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">मतलब: ${mm(w[3])}<div class="hg">English: ${mm(w[4])}</div></div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
 const tk=l=>ids(l).reduce((a,i)=>a+Math.min(S.r[i]||0,5),0);
 function home(){const dn=Object.keys(S.d).length;
 let h=`<div class="hero"><div style="font-size:34px">🇷🇺</div><h1>रशियन सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे</small></div>`;
@@ -108,7 +109,7 @@ function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
 function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);
 const i=l*5+k,n=S.r[i]||0,w=W[i];S.r[i]=n;
 A.innerHTML=hdr(`शब्द ${k+1}/5`,`learn(${l})`)+`<div class="steps">${[0,1,2,3,4].map(x=>`<i class="${x<k?'d':x==k?'c':''}"></i>`).join('')}</div>
-<div class="big"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">${w[3]}<div class="hg">English: ${w[4]}</div></div><button class="pill" onclick="speak(W[${i}][0])">🔊 सुनिए</button></div>
+<div class="big"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">${mm(w[3])}<div class="hg">English: ${mm(w[4])}</div></div><button class="pill" onclick="speak(W[${i}][0])">🔊 सुनिए</button></div>
 <div class="ticks">${[0,1,2,3,4].map(x=>`<div class="t ${x<n?'on':''}">${x<n?'✓':''}</div>`).join('')}</div>
 <div class="msg" id="m">${n>=5?'🎉 शाबाश! यह शब्द पूरा हुआ':'पहले सुनिए, फिर माइक दबाकर बोलिए · '+(5-n)+' बार बाकी'}</div>`+
 (n>=5?'':SR?`<div class="micw"><button class="mic" id="mb" onclick="go(${l},${k})">🎤</button><small>दबाकर बोलिए</small></div>`:`<p class="msg">इस ब्राउज़र में माइक जाँच नहीं चलेगी (Chrome खोलिए)। खुद बोलकर दबाइए:</p><div class="micw"><button class="mic" onclick="hit(${l},${k})">✓</button></div>`)+
@@ -119,14 +120,15 @@ function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();prac(l,k);if(S.r[i]>
 function quiz(l,q,sc){if(q>4){const p=sc>=4;if(p){S.d[l]=1;save()}
 A.innerHTML=`<div class="res"><div class="e">${p?'🎉':'💪'}</div><h2>${p?'शाबाश!':'थोड़ी और मेहनत'}</h2><p class="hg">स्कोर ${sc}/5 ${p?'· अगला सबक खुल गया':'· पास होने के लिए 4 सही चाहिए'}</p></div>`+bar(`<button class="b bg" onclick="learn(${l})">दोबारा सीखो</button>`,`<button class="b" onclick="home()">${p?'आगे ➜':'होम'}</button>`);return}
 const i=l*5+q;let o=[i];while(o.length<4){const x=Math.floor(Math.random()*(l+1)*5);if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
-A.innerHTML=hdr(`परीक्षा ${q+1}/5`,`learn(${l})`)+`<div class="pb"><i style="width:${q*20}%"></i></div><div class="qc"><small>इसका रशियन क्या है?</small><div class="qt">${W[i][3]}</div><small>English: ${W[i][4]}</small></div>`+
+A.innerHTML=hdr(`परीक्षा ${q+1}/5`,`learn(${l})`)+`<div class="pb"><i style="width:${q*20}%"></i></div><div class="qc"><small>इसका रशियन क्या है?</small><div class="qt">${mm(W[i][3])}</div><small>English: ${mm(W[i][4])}</small></div>`+
 o.map((x,n)=>`<button class="opt" id="o${x}" onclick="ans(${l},${q},${sc},${x},${i})"><span class="lt">${'ABCD'[n]}</span><span class="tx"><b>${W[x][0]}</b><small>${W[x][1]} · ${W[x][2]}</small></span><span class="ic"></span></button>`).join('')+`<div class="fb" id="fb"></div>`+
 bar(`<button class="b bg" id="sp" disabled onclick="speak(W[${i}][0])">🔊 सुनो</button>`,`<button class="b" id="nx" disabled onclick="quiz(${l},${q+1},${sc})">आगे ➜</button>`)}
 function ans(l,q,sc,x,i){const ok=x==i;document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
 const g=$('#o'+i);g.classList.add('good');g.querySelector('.ic').textContent='✓';
 if(!ok){const w=$('#o'+x);w.classList.add('bad');w.querySelector('.ic').textContent='✕'}
 const f=$('#fb');f.className='fb '+(ok?'ok':'no');
-f.innerHTML=ok?'✓ बिल्कुल सही!':`आपने चुना <b>${W[x][0]}</b> (${W[x][1]})<br>इसका मतलब है: <b>${W[x][3]}</b><br>English: <b>${W[x][4]}</b>`;
+f.innerHTML=ok?'✓ बिल्कुल सही!':`आपने चुना <b>${W[x][0]}</b> (${W[x][1]})<br>इसका मतलब है: ${mm(W[x][3])}<br>English: ${mm(W[x][4])}`;
 $('#sp').disabled=false;const n=$('#nx');n.disabled=false;n.setAttribute('onclick',`quiz(${l},${q+1},${sc+(ok?1:0)})`)}
 home();
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
