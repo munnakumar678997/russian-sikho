@@ -4,63 +4,82 @@
 <meta name="theme-color" content="#1a56db">
 <title>रशियन सीखो</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#14171f;--mu:#667085;--ac:#1a56db;--ok:#12a150;--bad:#d92d20;--bd:#e3e6ee}
-@media(prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1b1f2a;--tx:#f1f3f8;--mu:#9aa3b5;--ac:#6ea0ff;--bd:#2c3242}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#app{max-width:480px;margin:auto;padding:14px}
-h1{font-size:22px;margin:8px 0 14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
-.ru{font-size:28px;font-weight:700}.pr{font-size:20px;margin-top:4px}.hg{color:var(--mu);font-size:16px}.mn{margin-top:6px;font-size:16px}
-button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:#fff;cursor:pointer}
-button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.4}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.big{width:100%;margin-top:8px}
-.spk{font-size:22px;padding:8px 12px}.mic{font-size:34px;border-radius:50%;width:84px;height:84px;margin:14px auto;display:block}
-.ticks{display:flex;gap:8px;justify-content:center;font-size:26px;margin:10px 0}.t{width:38px;height:38px;border:2px solid var(--bd);border-radius:50%;display:grid;place-items:center;font-size:20px}
-.t.on{background:var(--ok);border-color:var(--ok);color:#fff}.msg{text-align:center;min-height:26px;font-size:17px}
-.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-top:8px}
-.lk{opacity:.45}.c{text-align:center}
+:root{--bg:#f3f5fb;--card:#fff;--tx:#111827;--mu:#6b7280;--ac:#2563eb;--ac2:#e8efff;--ok:#16a34a;--ok2:#dcfce7;--bad:#dc2626;--bad2:#fee2e2;--bd:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f19;--card:#151b29;--tx:#f3f4f6;--mu:#9ca3af;--ac:#5b8cff;--ac2:#1d2a4a;--ok2:#12331f;--bad2:#3a1618;--bd:#263045}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+#app{max-width:480px;margin:auto;padding:0 12px 84px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;background:var(--bg)}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;padding:0}.tt{font-weight:700;font-size:15px}
+button{font:inherit;border:0;cursor:pointer;color:inherit}
+.hero{margin-top:calc(10px + env(safe-area-inset-top));padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.hero h1{margin:2px 0;font-size:20px}.hero p{margin:0 0 10px;opacity:.9;font-size:13px}.hero small{opacity:.9;font-size:12px}
+.pb{height:6px;background:rgba(127,127,127,.25);border-radius:9px;overflow:hidden;margin:5px 0}.pb i{display:block;height:100%;background:#22c55e;border-radius:9px;transition:width .4s}.pb.s{height:4px}
+.ls{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
+.ls .lm{flex:1}.ls b{font-size:14px}.ls small{display:block;color:var(--mu);margin-top:1px;font-size:12px}.ls.lk{opacity:.5}.ch{font-size:20px;color:var(--mu)}
+.num{width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:14px}.num.dn{background:var(--ok);color:#fff}
+.chip{background:var(--ac2);color:var(--ac);border-radius:10px;padding:8px 10px;margin:0 0 4px;font-size:12.5px;line-height:1.5}
+.card{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
+.card .x{flex:1}.ru{font-size:19px;font-weight:700}.pr{font-size:15px;margin-top:1px}.hg{color:var(--mu);font-size:12.5px}.mn{margin-top:4px;font-size:13px;line-height:1.35}
+.sp{width:38px;height:38px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:17px;padding:0;flex:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bar .in{max-width:480px;margin:auto;display:flex;gap:8px}
+.b{flex:1;padding:11px 10px;border-radius:11px;background:var(--ac);color:#fff;font-weight:600;font-size:14px}.b.bg{flex:0 0 34%;background:transparent;border:1.5px solid var(--bd);color:var(--tx)}.b.rd{flex:0 0 34%;background:var(--bad2);color:var(--bad)}.b:disabled{opacity:.35}
+.steps{display:flex;gap:5px;margin:0 0 8px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--bd)}.steps i.d{background:var(--ok)}.steps i.c{background:var(--ac)}
+.big{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 12px;text-align:center}.big .ru{font-size:26px}.big .pr{font-size:17px}.pill{margin-top:10px;background:var(--ac2);color:var(--ac);border-radius:30px;padding:8px 16px;font-weight:600;font-size:13px}
+.ticks{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}.t{width:32px;height:32px;border:2px solid var(--bd);border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff}.t.on{background:var(--ok);border-color:var(--ok)}
+.msg{text-align:center;min-height:20px;color:var(--mu);font-size:13px;padding:0 6px;line-height:1.4}.micw{text-align:center;margin-top:8px}.micw small{display:block;color:var(--mu);margin-top:6px;font-size:12px}
+.mic{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px;box-shadow:0 4px 14px rgba(22,163,74,.4)}.mic.live{background:var(--bad);animation:p 1s infinite}.mic:disabled{opacity:1}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 20px rgba(220,38,38,0)}}
+.qc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center;margin:6px 0 2px}.qc small{color:var(--mu);font-size:12px}.qt{font-size:17px;font-weight:700;margin-top:4px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:9px 10px}.opt b{font-size:15px}.opt small{display:block;color:var(--mu);font-size:12px}.opt .tx{flex:1}
+.opt .lt{width:28px;height:28px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.opt .ic{width:26px;height:26px;border-radius:50%;display:none;place-items:center;color:#fff;font-weight:700;flex:none}
+.opt.good{border-color:var(--ok);background:var(--ok2)}.opt.good .ic{display:grid;background:var(--ok)}.opt.bad{border-color:var(--bad);background:var(--bad2)}.opt.bad .ic{display:grid;background:var(--bad)}.opt:disabled:not(.good):not(.bad){opacity:.5}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;display:none}.fb.ok{display:block;background:var(--ok2);color:var(--ok)}.fb.no{display:block;background:var(--bad2)}
+.res{text-align:center;margin-top:48px}.res .e{font-size:56px}.res h2{margin:6px 0;font-size:20px}
 </style></head><body><div id="app"></div>
 <script>
 const W=[
-['Привет','प्रिवेत','privet','हेलो, हाय (दोस्तों से)'],
-['Здравствуйте','ज़्द्रास्तवुय्ते','zdrastvuyte','नमस्ते, नमस्कार (औपचारिक)'],
-['Спасибо','स्पासीबा','spaseeba','धन्यवाद, शुक्रिया, थैंक्यू'],
-['Пожалуйста','पझालुस्ता','pazhalusta','प्लीज़, कृपया, आपका स्वागत है'],
-['Извините','इज़विनीते','izvinite','माफ़ कीजिए, सॉरी, एक्सक्यूज़ मी'],
-['Да','दा','da','हाँ, जी'],
-['Нет','न्येत','nyet','नहीं, ना'],
-['Я не понимаю','या न्ये पनिमायू','ya nye ponimayu','मुझे समझ नहीं आया'],
-['Повторите, пожалуйста','पफ्तरीते पझालुस्ता','povtorite pazhalusta','दोबारा बोलिए'],
-['Меня зовут','मिन्या ज़वूत','menya zavoot','मेरा नाम ... है'],
-['Я хочу есть','या खचू येस्त','ya khochu yest','मुझे भूख लगी है, मुझे खाना है'],
-['Вода','वदा','voda','पानी'],
-['Хлеб','ख्ल्येब','khleb','रोटी, ब्रेड'],
-['Чай','चाय','chay','चाय'],
-['Рис','रीस','rees','चावल'],
-['Мясо','म्यासा','myasa','मांस, गोश्त'],
-['Без мяса','ब्येज़ म्यासा','byez myasa','बिना मांस के, शाकाहारी'],
-['Вкусно','फ्कूस्ना','vkusno','स्वादिष्ट, बढ़िया, ज़ायकेदार'],
-['Где туалет?','ग्दे तुअल्येत','gde tualet','बाथरूम कहाँ है, शौचालय कहाँ है'],
-['Помогите','पमगीते','pomogite','मदद कीजिए, बचाओ'],
-['Налево','नलेवा','nalyeva','बाएँ'],
-['Направо','नप्रावा','napravo','दाएँ'],
-['Прямо','प्र्यामा','pryama','सीधे'],
-['Где?','ग्दे','gde','कहाँ है'],
-['Мне плохо','म्ने प्लोखा','mnye plokha','मेरी तबीयत ख़राब है'],
-['Сколько стоит?','स्कोल्का स्तोइत','skolka stoit','कितना हुआ, दाम क्या है, कितने का है'],
-['Дорого','दोरगा','dorogo','महँगा'],
-['Дёшево','द्योशेवा','dyoshevo','सस्ता'],
-['Деньги','द्येन्गी','dyengi','पैसे, रुपये'],
-['Наличные','नालिच्नीये','nalichniye','नकद, कैश'],
-['Карта','कार्ता','karta','कार्ड'],
-['Работа','रबोता','rabota','काम, नौकरी'],
-['Я работаю','या रबोताऊ','ya rabotayu','मैं काम करता हूँ'],
-['Начальник','नचाल्निक','nachalnik','मालिक, बॉस, सुपरवाइज़र'],
-['Зарплата','ज़ारप्लाता','zarplata','तनख़्वाह, सैलरी'],
-['Когда?','क्ग्दा','kogda','कब'],
-['Сегодня','सिव्ओद्न्या','sevodnya','आज'],
-['Завтра','ज़ाव्त्रा','zavtra','कल (आने वाला)'],
-['Хорошо','खराशो','khorasho','ठीक है, अच्छा, ओके'],
-['Понятно','पन्यात्ना','ponyatna','समझ गया, ठीक है']];
+['Привет','प्रिवेत','privet','हेलो, हाय, नमस्ते (दोस्तों से)','Hello, Hi'],
+['Здравствуйте','ज़्द्रास्तवुय्ते','zdrastvuyte','नमस्ते, नमस्कार, प्रणाम (औपचारिक)','Hello, Good day (formal)'],
+['Спасибо','स्पासीबा','spaseeba','धन्यवाद, शुक्रिया, थैंक्यू','Thank you, Thanks'],
+['Пожалуйста','पझालुस्ता','pazhalusta','प्लीज़, कृपया, आपका स्वागत है','Please, You are welcome'],
+['Извините','इज़विनीते','izvinite','माफ़ कीजिए, सॉरी, एक्सक्यूज़ मी','Excuse me, Sorry, Pardon'],
+['Да','दा','da','हाँ, जी, ठीक','Yes, Yeah'],
+['Нет','न्येत','nyet','नहीं, ना, नो','No, Nope'],
+['Я не понимаю','या न्ये पनिमायू','ya nye ponimayu','मुझे समझ नहीं आया, मैं नहीं समझा','I do not understand'],
+['Повторите, пожалуйста','पफ्तरीते पझालुस्ता','povtorite pazhalusta','दोबारा बोलिए, फिर से कहिए, प्लीज़ रिपीट','Please repeat, Say it again'],
+['Меня зовут','मिन्या ज़वूत','menya zavoot','मेरा नाम ... है, मुझे ... कहते हैं','My name is ...'],
+['Я хочу есть','या खचू येस्त','ya khochu yest','मुझे भूख लगी है, मुझे खाना है, मैं खाना चाहता हूँ','I am hungry, I want to eat'],
+['Вода','वदा','voda','पानी, जल, वाटर','Water'],
+['Хлеб','ख्ल्येब','khleb','रोटी, ब्रेड, पाव','Bread'],
+['Чай','चाय','chay','चाय, टी','Tea'],
+['Рис','रीस','rees','चावल, भात, राइस','Rice'],
+['Мясо','म्यासा','myasa','मांस, गोश्त, मीट','Meat'],
+['Без мяса','ब्येज़ म्यासा','byez myasa','बिना मांस के, शाकाहारी, वेज','Without meat, Vegetarian'],
+['Вкусно','फ्कूस्ना','vkusno','स्वादिष्ट, बढ़िया, ज़ायकेदार, लज़ीज़','Tasty, Delicious'],
+['Где туалет?','ग्दे तुअल्येत','gde tualet','बाथरूम कहाँ है, शौचालय कहाँ है, टॉयलेट कहाँ है','Where is the toilet, Where is the bathroom'],
+['Помогите','पमगीते','pomogite','मदद कीजिए, बचाओ, हेल्प','Help'],
+['Налево','नलेवा','nalyeva','बाएँ, बाईं तरफ़, लेफ़्ट','Left, To the left'],
+['Направо','नप्रावा','napravo','दाएँ, दाईं तरफ़, राइट','Right, To the right'],
+['Прямо','प्र्यामा','pryama','सीधे, सीधा, स्ट्रेट','Straight, Straight ahead'],
+['Где?','ग्दे','gde','कहाँ है, कहाँ, कौन सी जगह','Where, Where is it'],
+['Мне плохо','म्ने प्लोखा','mnye plokha','मेरी तबीयत ख़राब है, मुझे अच्छा नहीं लग रहा, मैं बीमार हूँ','I feel bad, I feel sick'],
+['Сколько стоит?','स्कोल्का स्तोइत','skolka stoit','कितना हुआ, दाम क्या है, कितने का है, कितना पैसा','How much, How much does it cost'],
+['Дорого','दोरगा','dorogo','महँगा, ज़्यादा दाम, एक्सपेंसिव','Expensive'],
+['Дёшево','द्योशेवा','dyoshevo','सस्ता, कम दाम, चीप','Cheap'],
+['Деньги','द्येन्गी','dyengi','पैसे, रुपये, धन','Money'],
+['Наличные','नालिच्नीये','nalichniye','नकद, कैश, नक़दी','Cash'],
+['Карта','कार्ता','karta','कार्ड, बैंक कार्ड','Card, Bank card'],
+['Работа','रबोता','rabota','काम, नौकरी, जॉब','Work, Job'],
+['Я работаю','या रबोताऊ','ya rabotayu','मैं काम करता हूँ, मैं नौकरी करता हूँ','I work, I am working'],
+['Начальник','नचाल्निक','nachalnik','मालिक, बॉस, सुपरवाइज़र, साहब','Boss, Supervisor, Manager'],
+['Зарплата','ज़ारप्लाता','zarplata','तनख़्वाह, सैलरी, वेतन, पगार','Salary, Wages, Pay'],
+['Когда?','क्ग्दा','kogda','कब, किस समय','When'],
+['Сегодня','सिव्ओद्न्या','sevodnya','आज, आज के दिन','Today'],
+['Завтра','ज़ाव्त्रा','zavtra','कल (आने वाला), आने वाला कल','Tomorrow'],
+['Хорошо','खराशो','khorasho','ठीक है, अच्छा, ओके, बढ़िया','OK, Good, Fine'],
+['Понятно','पन्यात्ना','ponyatna','समझ गया, ठीक है, समझ आया','Understood, I see, Got it']];
 const T=['नमस्ते और शुक्रिया','हाँ, ना, समझना','खाना','खाना, बाथरूम, मदद','रास्ता और तबीयत','पैसे और दाम','कार्ड और काम','समय और जवाब'];
 const $=q=>document.querySelector(q),A=$('#app');
 let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{d:{},r:{}};
@@ -76,21 +95,38 @@ r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript);f(a.some(x=>same(x
 r.onerror=e=>f(false,'',e.error);r.onend=()=>f(false,'','');r.onnomatch=()=>f(false,'','');
 tm=setTimeout(()=>{try{r.abort()}catch(e){}f(false,'','')},8000);r.start()}catch(e){f(false,'','x')}}
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
-function card(i){const w=W[i];return `<div class="card"><div class="row"><div><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div></div><button class="g spk" onclick="speak(W[${i}][0])">🔊</button></div><div class="mn">मतलब: ${w[3]}</div></div>`}
-function home(){let h='<h1>🇷🇺 रशियन सीखो</h1><p class="hg">रोज़ 5 शब्द: सीखो, बोलो, परीक्षा दो।</p>';
-for(let l=0;l<8;l++){const open=l==0||S.d[l-1];h+=`<div class="card ${open?'':'lk'}"><div class="row"><div><b>सबक ${l+1}</b><div class="hg">${T[l]}</div></div>${S.d[l]?'<span style="color:var(--ok);font-size:24px">✓</span>':''}<button ${open?'':'disabled'} onclick="learn(${l})">${S.d[l]?'दोहराओ':'शुरू'}</button></div></div>`}
+const hdr=(t,b)=>`<div class="top"><button class="ib" onclick="${b}">←</button><div class="tt">${t}</div></div>`;
+const bar=(l,r)=>`<div class="bar"><div class="in">${l}${r}</div></div>`;
+function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">मतलब: ${w[3]}<div class="hg">English: ${w[4]}</div></div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
+const tk=l=>ids(l).reduce((a,i)=>a+Math.min(S.r[i]||0,5),0);
+function home(){const dn=Object.keys(S.d).length;
+let h=`<div class="hero"><div style="font-size:34px">🇷🇺</div><h1>रशियन सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे</small></div>`;
+for(let l=0;l<8;l++){const o=l==0||S.d[l-1],t=tk(l);h+=`<div class="ls ${o?'':'lk'}" ${o?`onclick="learn(${l})"`:''}><div class="num ${S.d[l]?'dn':''}">${S.d[l]?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${t}/25 टिक</small><div class="pb s"><i style="width:${t*4}%"></i></div></div><span class="ch">›</span></div>`}
 A.innerHTML=h}
-function learn(l){A.innerHTML=`<h1>सबक ${l+1}: ${T[l]}</h1>`+ids(l).map(card).join('')+`<button class="big" onclick="prac(${l},-1)">🎤 बोलने का अभ्यास</button><button class="big g" onclick="rst(${l})">टिक मिटाकर दोबारा शुरू</button><button class="big g" onclick="home()">वापस</button>`}
-function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);const i=l*5+k,n=S.r[i]||0;S.r[i]=n;
-A.innerHTML=`<div class="hg c">शब्द ${k+1}/5</div>`+card(i)+`<div class="ticks">${[0,1,2,3,4].map(x=>`<div class="t ${x<n?'on':''}">${x<n?'✓':''}</div>`).join('')}</div><div class="msg" id="m">${n>=5?'✓ यह शब्द पूरा हुआ':'माइक दबाकर बोलिए ('+(5-n)+' बार बाकी)'}</div>`+
-(n>=5?`<button class="big" onclick="prac(${l},${k+1})">अगला शब्द ➜</button>`:SR?`<button class="mic" id="mb" onclick="go(${l},${k})">🎤</button>`:`<p class="hg c">इस फ़ोन में माइक जाँच नहीं चलेगी। Chrome में खोलिए। अभी खुद बोलकर नीचे बटन दबाइए।</p><button class="big" onclick="hit(${l},${k})">मैंने सही बोला ✓</button>`)+`<button class="big g" onclick="learn(${l})">वापस</button>`}
+function learn(l){A.innerHTML=hdr(`सबक ${l+1}: ${T[l]}`,'home()')+`<div class="chip">① हर शब्द पर 🔊 दबाकर सुनिए<br>② फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div>`+ids(l).map(card).join('')+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
 function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
-function go(l,k){const m=$('#m'),b=$('#mb');m.textContent='सुन रहा हूँ... बोलिए';b.disabled=true;
-listen(W[l*5+k][0],(ok,t,er)=>{b.disabled=false;if(ok)hit(l,k);else m.innerHTML=er=='not-allowed'||er=='service-not-allowed'?'माइक की अनुमति दीजिए':t?'❌ सुना: '+t+'। 🔊 सुनकर फिर बोलिए':'कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलिए'})}
-function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();prac(l,k);if(S.r[i]>=5)setTimeout(()=>{if($('#m'))prac(l,k+1)},900)}
-function quiz(l,q,sc){if(q>4){const p=sc>=4;if(p){S.d[l]=1;save()}A.innerHTML=`<div class="c"><h1>${p?'🎉 शाबाश!':'फिर कोशिश'}</h1><p>स्कोर: ${sc}/5</p>${p?'<p>सबक पूरा हुआ। अगला सबक खुल गया।</p>':'<p>कम से कम 4 सही चाहिए।</p>'}<button class="big" onclick="${p?'home()':`learn(${l})`}">${p?'आगे':'दोबारा सीखो'}</button></div>`;return}
-const i=l*5+q;let o=[i];while(o.length<4){const x=Math.floor(Math.random()*W.length);if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
-A.innerHTML=`<div class="hg c">परीक्षा ${q+1}/5</div><div class="card c"><div class="hg">इसका रशियन क्या है?</div><div class="ru" style="font-size:22px">${W[i][3]}</div></div>`+o.map(x=>`<button class="opt" onclick="ans(${l},${q},${sc},${x==i?1:0},${i})"><b>${W[x][0]}</b><br><span class="hg">${W[x][1]} · ${W[x][2]}</span></button>`).join('')}
-function ans(l,q,sc,ok,i){A.innerHTML=`<div class="card c"><div class="ru" style="color:var(--${ok?'ok':'bad'})">${ok?'✓ सही!':'✗ गलत'}</div><p>सही जवाब:</p>${card(i)}<button class="big" onclick="quiz(${l},${q+1},${sc+ok})">आगे</button></div>`}
+function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);
+const i=l*5+k,n=S.r[i]||0,w=W[i];S.r[i]=n;
+A.innerHTML=hdr(`शब्द ${k+1}/5`,`learn(${l})`)+`<div class="steps">${[0,1,2,3,4].map(x=>`<i class="${x<k?'d':x==k?'c':''}"></i>`).join('')}</div>
+<div class="big"><div class="ru">${w[0]}</div><div class="pr">${w[1]}</div><div class="hg">${w[2]}</div><div class="mn">${w[3]}<div class="hg">English: ${w[4]}</div></div><button class="pill" onclick="speak(W[${i}][0])">🔊 सुनिए</button></div>
+<div class="ticks">${[0,1,2,3,4].map(x=>`<div class="t ${x<n?'on':''}">${x<n?'✓':''}</div>`).join('')}</div>
+<div class="msg" id="m">${n>=5?'🎉 शाबाश! यह शब्द पूरा हुआ':'पहले सुनिए, फिर माइक दबाकर बोलिए · '+(5-n)+' बार बाकी'}</div>`+
+(n>=5?'':SR?`<div class="micw"><button class="mic" id="mb" onclick="go(${l},${k})">🎤</button><small>दबाकर बोलिए</small></div>`:`<p class="msg">इस ब्राउज़र में माइक जाँच नहीं चलेगी (Chrome खोलिए)। खुद बोलकर दबाइए:</p><div class="micw"><button class="mic" onclick="hit(${l},${k})">✓</button></div>`)+
+bar(`<button class="b bg" onclick="prac(${l},${k+1})">छोड़ें</button>`,`<button class="b" ${n>=5?'':'disabled'} onclick="prac(${l},${k+1})">अगला ➜</button>`)}
+function go(l,k){const m=$('#m'),b=$('#mb');m.textContent='🎙 सुन रहा हूँ... बोलिए';b.disabled=true;b.classList.add('live');
+listen(W[l*5+k][0],(ok,t,er)=>{b.disabled=false;b.classList.remove('live');if(ok)hit(l,k);else m.innerHTML=er=='not-allowed'||er=='service-not-allowed'?'माइक की अनुमति दीजिए':t?'❌ सुना: '+t+' · 🔊 सुनकर फिर बोलिए':'कुछ सुनाई नहीं दिया · माइक दबाकर फिर बोलिए'})}
+function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();prac(l,k);if(S.r[i]>=5)setTimeout(()=>{if($('#m'))prac(l,k+1)},1000)}
+function quiz(l,q,sc){if(q>4){const p=sc>=4;if(p){S.d[l]=1;save()}
+A.innerHTML=`<div class="res"><div class="e">${p?'🎉':'💪'}</div><h2>${p?'शाबाश!':'थोड़ी और मेहनत'}</h2><p class="hg">स्कोर ${sc}/5 ${p?'· अगला सबक खुल गया':'· पास होने के लिए 4 सही चाहिए'}</p></div>`+bar(`<button class="b bg" onclick="learn(${l})">दोबारा सीखो</button>`,`<button class="b" onclick="home()">${p?'आगे ➜':'होम'}</button>`);return}
+const i=l*5+q;let o=[i];while(o.length<4){const x=Math.floor(Math.random()*(l+1)*5);if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
+A.innerHTML=hdr(`परीक्षा ${q+1}/5`,`learn(${l})`)+`<div class="pb"><i style="width:${q*20}%"></i></div><div class="qc"><small>इसका रशियन क्या है?</small><div class="qt">${W[i][3]}</div><small>English: ${W[i][4]}</small></div>`+
+o.map((x,n)=>`<button class="opt" id="o${x}" onclick="ans(${l},${q},${sc},${x},${i})"><span class="lt">${'ABCD'[n]}</span><span class="tx"><b>${W[x][0]}</b><small>${W[x][1]} · ${W[x][2]}</small></span><span class="ic"></span></button>`).join('')+`<div class="fb" id="fb"></div>`+
+bar(`<button class="b bg" id="sp" disabled onclick="speak(W[${i}][0])">🔊 सुनो</button>`,`<button class="b" id="nx" disabled onclick="quiz(${l},${q+1},${sc})">आगे ➜</button>`)}
+function ans(l,q,sc,x,i){const ok=x==i;document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+const g=$('#o'+i);g.classList.add('good');g.querySelector('.ic').textContent='✓';
+if(!ok){const w=$('#o'+x);w.classList.add('bad');w.querySelector('.ic').textContent='✕'}
+const f=$('#fb');f.className='fb '+(ok?'ok':'no');
+f.innerHTML=ok?'✓ बिल्कुल सही!':`आपने चुना <b>${W[x][0]}</b> (${W[x][1]})<br>इसका मतलब है: <b>${W[x][3]}</b><br>English: <b>${W[x][4]}</b>`;
+$('#sp').disabled=false;const n=$('#nx');n.disabled=false;n.setAttribute('onclick',`quiz(${l},${q+1},${sc+(ok?1:0)})`)}
 home();
 </script></body></html>
