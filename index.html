@@ -46,6 +46,12 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .sw{top:12px;right:12px;background:#fff;color:var(--lg,#4f46e5);border-radius:24px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .ib{display:grid;place-items:center;line-height:0}.ib svg{display:block}
 .lw{display:flex;flex-direction:column;gap:8px;min-height:calc(100dvh - 94px)}.lw .how{margin-top:calc(20px + env(safe-area-inset-top));margin-bottom:4px}.cs{flex:1;display:flex;flex-direction:column;gap:8px}.cs .card{flex:1;margin-top:0}
+.acts{display:flex;gap:8px;margin-left:auto;flex:none}.acts .ib{margin-left:0}
+.how .ib{width:44px;height:44px}.how .st{font-size:12px}
+.hb{position:absolute;top:12px;right:12px;display:flex;gap:6px}.hb .sw{position:static;padding:8px 12px;font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end}.sh{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:480px;margin:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:82dvh;overflow:auto}
+.row2{display:flex;align-items:center;justify-content:space-between}.xb{width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:16px;padding:0}
+.vr{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--bd);border-radius:12px;margin-top:8px}.vr.on{border-color:var(--ok);background:var(--ok2)}.vr .vi{font-size:24px}.vr .tx{flex:1}.vr b{font-size:14.5px}.vr small{display:block;color:var(--mu);font-size:12px}.vr .vk{width:30px;height:30px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-size:14px;font-weight:700}.vr.on .vk{background:var(--ok);color:#fff}
 .res{text-align:center;margin-top:48px}.res .e{font-size:56px}.res h2{margin:6px 0;font-size:20px}
 </style></head><body><div id="app"></div>
 <script>
@@ -179,15 +185,34 @@ let L,W;
 const T=['नमस्ते और शुक्रिया','हाँ, ना, समझना','खाना','खाना, बाथरूम, मदद','रास्ता और तबीयत','पैसे और दाम','कार्ड और काम','समय और जवाब'];
 const $=q=>document.querySelector(q),A=$('#app');
 let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{};
-if(S.d&&!S.p)S={lang:'ru',p:{ru:{d:S.d,r:S.r}}};S.p=S.p||{};
-const save=()=>{try{localStorage.setItem('ru2',JSON.stringify({lang:S.lang,p:S.p}))}catch(e){}};
+if(S.d&&!S.p)S={lang:'ru',p:{ru:{d:S.d,r:S.r}}};S.p=S.p||{};S.vp=S.vp||1;
+const save=()=>{try{localStorage.setItem('ru2',JSON.stringify({lang:S.lang,p:S.p,vp:S.vp}))}catch(e){}};
 function sel(l){L=l;S.lang=l;S.p[l]=S.p[l]||{d:{},r:{}};S.d=S.p[l].d;S.r=S.p[l].r;W=D[l].w;setTimeout(warm,0);document.documentElement.style.setProperty('--lg',D[l].a);try{document.querySelector('meta[name=theme-color]').content=D[l].a}catch(e){}save()}
+const VP=[
+{id:1,g:'f',i:0,p:1,r:.8,n:'महिला 1',d:'सामान्य, साफ़'},
+{id:2,g:'f',i:1,p:1.3,r:.8,n:'महिला 2',d:'मीठी, थोड़ी ऊँची'},
+{id:3,g:'f',i:2,p:1.1,r:.65,n:'महिला 3',d:'धीमी, सीखने के लिए'},
+{id:4,g:'f',i:3,p:1.5,r:.95,n:'महिला 4',d:'तेज़, चुलबुली'},
+{id:5,g:'m',i:0,p:.8,r:.8,n:'पुरुष 1',d:'सामान्य, साफ़'},
+{id:6,g:'m',i:1,p:.55,r:.75,n:'पुरुष 2',d:'भारी, गहरी'},
+{id:7,g:'m',i:2,p:.7,r:.65,n:'पुरुष 3',d:'धीमी, सीखने के लिए'},
+{id:8,g:'m',i:3,p:.9,r:.95,n:'पुरुष 4',d:'तेज़, हल्की'},
+{id:9,g:'f',i:4,p:1.8,r:.85,n:'बच्ची',d:'पतली, बच्चों जैसी'},
+{id:10,g:'m',i:4,p:.45,r:.7,n:'दादा जी',d:'बहुत भारी, धीमी'}];
 let VO=null;const WM={};
-function pickVoice(){try{const c=D[L].c,p=c.slice(0,2),vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(p));VO=vs.find(v=>v.lang.replace('_','-')==c&&v.localService)||vs.find(v=>v.localService)||vs.find(v=>v.lang.replace('_','-')==c)||vs[0]||null}catch(e){}}
+const cur=()=>VP.find(x=>x.id==S.vp)||VP[0];
+function langVoices(){try{const c=D[L].c,p=c.slice(0,2),n=v=>v.lang.replace('_','-');return speechSynthesis.getVoices().filter(v=>v.lang&&n(v).toLowerCase().startsWith(p)).sort((a,b)=>((n(b)==c)-(n(a)==c))||(b.localService-a.localService))}catch(e){return[]}}
+function vfor(p){const vs=langVoices();if(!vs.length)return null;const F=v=>/female|woman|girl/i.test(v.name),M=v=>/\bmale\b|\bman\b|boy/i.test(v.name)&&!F(v),pool=vs.filter(p.g=='f'?F:M);return pool.length?pool[p.i%pool.length]:vs[(p.i+(p.g=='m'?1:0))%vs.length]}
+function pickVoice(){VO=vfor(cur())}
 function warm(){try{if(!L)return;speechSynthesis.getVoices();pickVoice();if(!WM[L]){WM[L]=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang=D[L].c;if(VO)u.voice=VO;speechSynthesis.speak(u)}}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sp,.pill'))warm()},{passive:true});
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=.8;if(!VO)pickVoice();if(VO)u.voice=VO;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sp,.pill,.vr'))warm()},{passive:true});
+function speak(t){try{speechSynthesis.cancel();const p=cur(),u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=p.r;u.pitch=p.p;const v=vfor(p);if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
+function showVoices(){const o=document.createElement('div');o.className='ov';o.id='ov';o.onclick=e=>{if(e.target===o)o.remove()};const n=langVoices().length;
+o.innerHTML=`<div class="sh"><div class="row2"><b style="font-size:17px">🗣 आवाज़ चुनिए</b><button class="xb" onclick="$('#ov').remove()">✕</button></div><div class="hg" style="margin-top:4px;line-height:1.45">${n?`इस फ़ोन में ${D[L].n} की ${n} आवाज़ मिली। बाकी आवाज़ें स्पीड और पिच बदलकर बनाई गई हैं।`:`इस फ़ोन में ${D[L].n} की आवाज़ नहीं मिली। फ़ोन की Settings → Text-to-speech में यह भाषा डाउनलोड कीजिए।`}</div><div id="vl"></div></div>`;
+document.body.appendChild(o);renderVoices()}
+function renderVoices(){$('#vl').innerHTML=VP.map(v=>`<div class="vr ${S.vp==v.id?'on':''}" onclick="setVoice(${v.id})"><span class="vi">${v.g=='f'?'👩':'👨'}</span><span class="tx"><b>${v.n}</b><small>${v.d}</small></span><span class="vk">${S.vp==v.id?'✓':'▶'}</span></div>`).join('')}
+function setVoice(id){S.vp=id;save();pickVoice();renderVoices();speak(W[0][0])}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s]/gu,'').trim();
 function lev(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
 const same=(a,b)=>{a=norm(a);b=norm(b);return !!a&&((b.length>1&&a.includes(b))||1-lev(a,b)/Math.max(a.length,b.length)>=(L=='zh'?.6:.7))};
@@ -202,17 +227,18 @@ tm=setTimeout(()=>{try{r.abort()}catch(e){}f(false,'','no-speech')},9000);r.star
 function openChrome(){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
 const mm=t=>{const p=t.split(', ');return `<b class="m1">${p[0]}</b>`+(p.length>1?', <b>'+p.slice(1).join(', ')+'</b>':'')};
+const VI='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const AR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-const hdr=(t,b)=>`<div class="top"><div class="tt">${t}</div><button class="ib" onclick="${b}">${AR}</button></div>`;
+const hdr=(t,b)=>`<div class="top"><div class="tt">${t}</div><div class="acts"><button class="ib" onclick="showVoices()">${VI}</button><button class="ib" onclick="${b}">${AR}</button></div></div>`;
 const bar=(l,r)=>`<div class="bar"><div class="in">${l}${r}</div></div>`;
 function card(i){const w=W[i];return `<div class="card"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]} <span class="hg">· ${w[2]}</span></div><div class="mn">मतलब: ${mm(w[3])}</div><div class="hg">English: ${mm(w[4])}</div></div><button class="sp" onclick="speak(W[${i}][0])">🔊</button></div>`}
 const tk=l=>ids(l).reduce((a,i)=>a+Math.min(S.r[i]||0,5),0);
 function home(){const dn=Object.keys(S.d).length,g=D[L];
-let h=`<div class="hero" style="background:linear-gradient(135deg,${g.g})"><button class="sw" onclick="pick()">🌍 भाषा बदलें</button><div style="font-size:30px">${g.f}</div><h1>${g.n} सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे</small></div>`;
+let h=`<div class="hero" style="background:linear-gradient(135deg,${g.g})"><div class="hb"><button class="sw" onclick="showVoices()">🗣 आवाज़</button><button class="sw" onclick="pick()">🌍 भाषा बदलें</button></div><div style="font-size:30px">${g.f}</div><h1>${g.n} सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे</small></div>`;
 for(let l=0;l<8;l++){const o=l==0||S.d[l-1],t=tk(l);h+=`<div class="ls ${o?'':'lk'}" ${o?`onclick="learn(${l})"`:''}><div class="num ${S.d[l]?'dn':''}">${S.d[l]?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${t}/25 टिक</small><div class="pb s"><i style="width:${t*4}%"></i></div></div><span class="ch">›</span></div>`}
 A.innerHTML=h}
 function pick(){A.innerHTML=(S.lang?hdr('भाषा चुनिए','home()'):'<div class="pk"><h1>🌍 भाषा सीखो</h1></div>')+`<p class="hg" style="margin:6px 2px 0">आप कौन सी भाषा सीखना चाहते हैं?</p>`+Object.keys(D).map(k=>{const dn=Object.keys((S.p[k]||{d:{}}).d).length;return `<button class="lg" onclick="sel('${k}');home()"><span class="fl">${D[k].f}</span><span class="tx"><b>${D[k].n}</b><small>${D[k].w[0][0]} · 8 सबक · ${dn}/8 पूरे</small></span><span class="ch">›</span></button>`}).join('')}
-function learn(l){warm();A.innerHTML=`<div class="lw"><div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div class="st"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div class="st"><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><button class="ib" onclick="home()">${AR}</button></div><div class="cs">`+ids(l).map(card).join('')+`</div></div>`+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
+function learn(l){warm();A.innerHTML=`<div class="lw"><div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div class="st"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div class="st"><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><div class="acts"><button class="ib" onclick="showVoices()">${VI}</button><button class="ib" onclick="home()">${AR}</button></div></div><div class="cs">`+ids(l).map(card).join('')+`</div></div>`+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
 function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
 function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);
 const i=l*5+k,n=S.r[i]||0,w=W[i];S.r[i]=n;
@@ -222,11 +248,15 @@ A.innerHTML=hdr(`शब्द ${k+1}/5`,`learn(${l})`)+`<div class="steps">${[0,
 <div class="msg" id="m">${n>=5?'🎉 शाबाश! यह शब्द पूरा हुआ':'पहले सुनिए, फिर माइक दबाकर बोलिए · '+(5-n)+' बार बाकी'}</div>`+
 (n>=5?'':SR?`<div class="micw"><button class="mic" id="mb" onclick="go(${l},${k})">🎤</button><small>दबाकर बोलिए</small></div>`:`<p class="msg">इस ब्राउज़र में माइक जाँच नहीं चलेगी (Chrome खोलिए)। खुद बोलकर दबाइए:</p><div class="micw"><button class="mic" onclick="hit(${l},${k})">✓</button></div>`)+
 bar(`<button class="b bg" onclick="prac(${l},${k+1})">छोड़ें</button>`,`<button class="b" ${n>=5?'':'disabled'} onclick="prac(${l},${k+1})">अगला ➜</button>`)}
-const ER={'not-allowed':'माइक की अनुमति बंद है','service-not-allowed':'इस ऐप में आवाज़ सुनने की सुविधा बंद है','audio-capture':'माइक नहीं मिल रहा (कोई दूसरा ऐप माइक चला रहा होगा)','network':'इंटरनेट की दिक्कत, Google वॉइस सर्विस नहीं जुड़ रही','language-not-supported':'इस फ़ोन में यह भाषा सुनने की सुविधा नहीं है','error':'माइक शुरू नहीं हो पाया'};
-function go(l,k){const m=$('#m'),b=$('#mb');m.textContent='🎙 सुन रहा हूँ... बोलिए';b.disabled=true;b.classList.add('live');
-listen(W[l*5+k][0],(ok,t,er)=>{b.disabled=false;b.classList.remove('live');if(ok)return hit(l,k);
-if(ER[er])m.innerHTML=`⚠ ${ER[er]}<br><small>(कोड: ${er})</small><div><button class="pill" onclick="openChrome()">🌐 Chrome में खोलें</button> <button class="pill" onclick="hit(${l},${k})">✓ मैंने सही बोला</button></div>`;
-else m.innerHTML=t?'❌ सुना: '+t+' · 🔊 सुनकर फिर बोलिए':'कुछ सुनाई नहीं दिया · पास आकर माइक दबाकर फिर बोलिए'})}
+const ER={'not-allowed':'माइक की अनुमति बंद है','service-not-allowed':'इस ऐप में आवाज़ सुनने की सुविधा बंद है','audio-capture':'माइक नहीं मिल रहा (कोई दूसरा ऐप माइक चला रहा होगा)','network':'Google की आवाज़-पहचान सेवा से जुड़ नहीं पाया। इंटरनेट चालू है तो थोड़ी देर बाद फिर दबाइए','offline':'इंटरनेट बंद है। माइक जाँच के लिए नेट चाहिए','language-not-supported':'इस फ़ोन में यह भाषा सुनने की सुविधा नहीं है','error':'माइक शुरू नहीं हो पाया'};
+function go(l,k){const m=$('#m'),b=$('#mb'),w=W[l*5+k][0];let tr=0;
+const bad=er=>{b.disabled=false;b.classList.remove('live');m.innerHTML=`⚠ ${ER[er]}<br><small>(कोड: ${er})</small><div><button class="pill" onclick="openChrome()">🌐 Chrome में खोलें</button> <button class="pill" onclick="hit(${l},${k})">✓ मैंने सही बोला</button></div>`};
+if(navigator.onLine===false)return bad('offline');
+b.disabled=true;b.classList.add('live');m.textContent='🎙 सुन रहा हूँ... बोलिए';
+const run=()=>listen(w,(ok,t,er)=>{if(ok){b.disabled=false;b.classList.remove('live');return hit(l,k)}
+if(er=='network'&&tr++<2){m.textContent='🔄 फिर से जुड़ रहा हूँ... बोलिए';return setTimeout(run,900)}
+if(ER[er])return bad(er);b.disabled=false;b.classList.remove('live');
+m.innerHTML=t?'❌ सुना: '+t+' · 🔊 सुनकर फिर बोलिए':'कुछ सुनाई नहीं दिया · पास आकर माइक दबाकर फिर बोलिए'});run()}
 function hit(l,k){const i=l*5+k;S.r[i]=(S.r[i]||0)+1;save();prac(l,k);if(S.r[i]>=5)setTimeout(()=>{if($('#m'))prac(l,k+1)},1000)}
 function quiz(l,q,sc){if(q>4){const p=sc>=4;if(p){S.d[l]=1;save()}
 A.innerHTML=`<div class="res"><div class="e">${p?'🎉':'💪'}</div><h2>${p?'शाबाश!':'थोड़ी और मेहनत'}</h2><p class="hg">स्कोर ${sc}/5 ${p?'· अगला सबक खुल गया':'· पास होने के लिए 4 सही चाहिए'}</p></div>`+bar(`<button class="b bg" onclick="learn(${l})">दोबारा सीखो</button>`,`<button class="b" onclick="home()">${p?'आगे ➜':'होम'}</button>`);return}
