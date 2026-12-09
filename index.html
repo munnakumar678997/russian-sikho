@@ -52,6 +52,10 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end}.sh{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:480px;margin:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:82dvh;overflow:auto}
 .row2{display:flex;align-items:center;justify-content:space-between}.xb{width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:16px;padding:0}
 .vr{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--bd);border-radius:12px;margin-top:8px}.vr.on{border-color:var(--ok);background:var(--ok2)}.vr .vi{font-size:24px}.vr .tx{flex:1}.vr b{font-size:14.5px}.vr small{display:block;color:var(--mu);font-size:12px}.vr .vk{width:30px;height:30px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-size:14px;font-weight:700}.vr.on .vk{background:var(--ok);color:#fff}
+.inp{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin-top:8px}.sec{font-weight:700;margin:14px 2px 2px;font-size:13px;color:var(--mu)}
+.chs{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.ch2{padding:7px 12px;border-radius:20px;background:var(--ac2);color:var(--ac);font-size:13px}.ch2.on{background:var(--ac);color:#fff}
+.pv{width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:13px;padding:0;flex:none}
+.toast{position:fixed;left:12px;right:12px;bottom:92px;z-index:50;background:#222;color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;display:none;text-align:center;line-height:1.4}
 .res{text-align:center;margin-top:48px}.res .e{font-size:56px}.res h2{margin:6px 0;font-size:20px}
 </style></head><body><div id="app"></div>
 <script>
@@ -186,33 +190,53 @@ const T=['नमस्ते और शुक्रिया','हाँ, ना
 const $=q=>document.querySelector(q),A=$('#app');
 let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{};
 if(S.d&&!S.p)S={lang:'ru',p:{ru:{d:S.d,r:S.r}}};S.p=S.p||{};S.vp=S.vp||1;
-const save=()=>{try{localStorage.setItem('ru2',JSON.stringify({lang:S.lang,p:S.p,vp:S.vp}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('ru2',JSON.stringify({lang:S.lang,p:S.p,ev:S.ev}))}catch(e){}};
 function sel(l){L=l;S.lang=l;S.p[l]=S.p[l]||{d:{},r:{}};S.d=S.p[l].d;S.r=S.p[l].r;W=D[l].w;setTimeout(warm,0);document.documentElement.style.setProperty('--lg',D[l].a);try{document.querySelector('meta[name=theme-color]').content=D[l].a}catch(e){}save()}
-const VP=[
-{id:1,g:'f',i:0,p:1,r:.8,n:'महिला 1',d:'सामान्य, साफ़'},
-{id:2,g:'f',i:1,p:1.3,r:.8,n:'महिला 2',d:'मीठी, थोड़ी ऊँची'},
-{id:3,g:'f',i:2,p:1.1,r:.65,n:'महिला 3',d:'धीमी, सीखने के लिए'},
-{id:4,g:'f',i:3,p:1.5,r:.95,n:'महिला 4',d:'तेज़, चुलबुली'},
-{id:5,g:'m',i:0,p:.8,r:.8,n:'पुरुष 1',d:'सामान्य, साफ़'},
-{id:6,g:'m',i:1,p:.55,r:.75,n:'पुरुष 2',d:'भारी, गहरी'},
-{id:7,g:'m',i:2,p:.7,r:.65,n:'पुरुष 3',d:'धीमी, सीखने के लिए'},
-{id:8,g:'m',i:3,p:.9,r:.95,n:'पुरुष 4',d:'तेज़, हल्की'},
-{id:9,g:'f',i:4,p:1.8,r:.85,n:'बच्ची',d:'पतली, बच्चों जैसी'},
-{id:10,g:'m',i:4,p:.45,r:.7,n:'दादा जी',d:'बहुत भारी, धीमी'}];
 let VO=null;const WM={};
-const cur=()=>VP.find(x=>x.id==S.vp)||VP[0];
 function langVoices(){try{const c=D[L].c,p=c.slice(0,2),n=v=>v.lang.replace('_','-');return speechSynthesis.getVoices().filter(v=>v.lang&&n(v).toLowerCase().startsWith(p)).sort((a,b)=>((n(b)==c)-(n(a)==c))||(b.localService-a.localService))}catch(e){return[]}}
-function vfor(p){const vs=langVoices();if(!vs.length)return null;const F=v=>/female|woman|girl/i.test(v.name),M=v=>/\bmale\b|\bman\b|boy/i.test(v.name)&&!F(v),pool=vs.filter(p.g=='f'?F:M);return pool.length?pool[p.i%pool.length]:vs[(p.i+(p.g=='m'?1:0))%vs.length]}
-function pickVoice(){VO=vfor(cur())}
+function vfor(){const vs=langVoices();return vs.find(v=>/female|woman|girl/i.test(v.name))||vs[0]||null}
+function pickVoice(){VO=vfor()}
 function warm(){try{if(!L)return;speechSynthesis.getVoices();pickVoice();if(!WM[L]){WM[L]=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang=D[L].c;if(VO)u.voice=VO;speechSynthesis.speak(u)}}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sp,.pill,.vr'))warm()},{passive:true});
-function speak(t){try{speechSynthesis.cancel();const p=cur(),u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=p.r;u.pitch=p.p;const v=vfor(p);if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
-function showVoices(){const o=document.createElement('div');o.className='ov';o.id='ov';o.onclick=e=>{if(e.target===o)o.remove()};const n=langVoices().length;
-o.innerHTML=`<div class="sh"><div class="row2"><b style="font-size:17px">🗣 आवाज़ चुनिए</b><button class="xb" onclick="$('#ov').remove()">✕</button></div><div class="hg" style="margin-top:4px;line-height:1.45">${n?`इस फ़ोन में ${D[L].n} की ${n} आवाज़ मिली। बाकी आवाज़ें स्पीड और पिच बदलकर बनाई गई हैं।`:`इस फ़ोन में ${D[L].n} की आवाज़ नहीं मिली। फ़ोन की Settings → Text-to-speech में यह भाषा डाउनलोड कीजिए।`}</div><div id="vl"></div></div>`;
-document.body.appendChild(o);renderVoices()}
-function renderVoices(){$('#vl').innerHTML=VP.map(v=>`<div class="vr ${S.vp==v.id?'on':''}" onclick="setVoice(${v.id})"><span class="vi">${v.g=='f'?'👩':'👨'}</span><span class="tx"><b>${v.n}</b><small>${v.d}</small></span><span class="vk">${S.vp==v.id?'✓':'▶'}</span></div>`).join('')}
-function setVoice(id){S.vp=id;save();pickVoice();renderVoices();speak(W[0][0])}
+function devSpeak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D[L].c;u.rate=.8;const v=vfor();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){alert('इस फ़ोन में आवाज़ नहीं चल रही')}}
+/* ---- ElevenLabs (Key सिर्फ़ फ़ोन की localStorage में, कोड/GitHub में नहीं) ---- */
+const KEY=()=>{try{return localStorage.getItem('elkey')||''}catch(e){return''}};
+let EV=[];try{EV=JSON.parse(localStorage.getItem('elv'))||[]}catch(e){}
+const MD={ru:['eleven_multilingual_v2','eleven_flash_v2_5'],zh:['eleven_multilingual_v2','eleven_flash_v2_5'],bn:['eleven_v4','eleven_v3']};
+const AC=new Map(),WK={};let CA=null,PL=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){let t=$('#tt2');if(!t){t=document.createElement('div');t.id='tt2';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000)}
+async function elGet(t){const id=S.ev.id,ck=id+'|'+L+'|'+t;if(AC.has(ck))return AC.get(ck);let req=null;
+try{if(window.caches){CA=CA||await caches.open('el1');req=new Request('https://el.local/'+encodeURIComponent(ck));const h=await CA.match(req);if(h){const b=await h.blob();AC.set(ck,b);return b}}}catch(e){}
+let err='';for(const m of(WK[L]?[WK[L]]:MD[L])){const body={text:t,model_id:m};if(!/v3|v4/.test(m))body.voice_settings={stability:.5,similarity_boost:.75,speed:.85};
+const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+id,{method:'POST',headers:{'xi-api-key':KEY(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+if(r.ok){const b=await r.blob();WK[L]=m;AC.set(ck,b);try{if(req)await CA.put(req,new Response(b))}catch(e){}return b}
+err=r.status;if(r.status==401||r.status==429||r.status==402)break}
+throw new Error(err)}
+async function elSpeak(t){try{speechSynthesis.cancel()}catch(e){}try{if(PL)PL.pause()}catch(e){}
+try{const b=await elGet(t);PL=new Audio(URL.createObjectURL(b));await PL.play()}
+catch(e){const c=String(e.message);toast((c=='401'?'ElevenLabs Key गलत है':c=='429'||c=='402'?'ElevenLabs का क्रेडिट/लिमिट खत्म':'ElevenLabs से आवाज़ नहीं मिली ('+c+')')+' · फ़ोन की आवाज़ चला रहा हूँ');devSpeak(t)}}
+function speak(t){S.ev&&KEY()?elSpeak(t):devSpeak(t)}
+async function prefetch(l){if(!(S.ev&&KEY()))return;for(const i of ids(l)){try{await elGet(W[i][0])}catch(e){if(['401','429','402'].includes(String(e.message)))break}}}
+async function loadVoices(){let all=[],tok=null;for(let i=0;i<6;i++){const r=await fetch('https://api.elevenlabs.io/v2/voices?page_size=100&include_total_count=false'+(tok?'&next_page_token='+encodeURIComponent(tok):''),{headers:{'xi-api-key':KEY()}});if(!r.ok)throw new Error(r.status);const j=await r.json();all=all.concat(j.voices||[]);if(!j.has_more||!j.next_page_token)break;tok=j.next_page_token}
+EV=all.map(v=>{const b=v.labels||{};return{id:v.voice_id,n:v.name||'Voice',g:b.gender||'',a:b.accent||'',ag:b.age||'',u:b.use_case||'',p:v.preview_url||''}});try{localStorage.setItem('elv',JSON.stringify(EV))}catch(e){}}
+const VF={g:'',q:''};
+function showVoices(){const o=document.createElement('div');o.className='ov';o.id='ov';o.onclick=e=>{if(e.target===o)o.remove()};o.innerHTML='<div class="sh" id="sh"></div>';document.body.appendChild(o);VF.g='';VF.q='';renderVoices()}
+function renderVoices(){const sh=$('#sh');if(!sh)return;const k=KEY();
+sh.innerHTML=`<div class="row2"><b style="font-size:17px">🗣 आवाज़ चुनिए</b><button class="xb" onclick="$('#ov').remove()">✕</button></div>
+<div class="vr ${S.ev?'':'on'}" onclick="useDev()"><span class="vi">📱</span><span class="tx"><b>फ़ोन की आवाज़</b><small>डिफ़ॉल्ट · मुफ़्त</small></span><span class="vk">${S.ev?'▶':'✓'}</span></div>
+<div class="sec">ElevenLabs की आवाज़ें</div>`+(k?`<input class="inp" placeholder="🔍 नाम या एक्सेंट खोजें" oninput="VF.q=this.value.toLowerCase();renderList()"><div id="vl"></div><div class="chs"><button class="ch2" onclick="refVoices()">🔄 लिस्ट अपडेट</button><button class="ch2" onclick="delKey()">🗑 Key हटाएँ</button></div>`:`<div class="hg" style="line-height:1.5">अपनी ElevenLabs API Key चिपकाइए। Key सिर्फ़ इस फ़ोन में रहती है, कोड या GitHub में नहीं जाती।</div><input id="kk" class="inp" type="password" placeholder="sk_..." autocomplete="off" autocapitalize="off"><button class="b" style="width:100%;margin-top:8px" onclick="addKey()">🔑 जोड़ें और आवाज़ें लाएँ</button>`);if(k)renderList()}
+function renderList(){const l=$('#vl');if(!l)return;const f=EV.map((v,i)=>[v,i]).filter(([v])=>(!VF.g||v.g==VF.g)&&(!VF.q||(v.n+' '+v.a+' '+v.u).toLowerCase().includes(VF.q)));
+l.innerHTML=`<div class="chs">${[['','सब'],['female','👩 महिला'],['male','👨 पुरुष']].map(c=>`<button class="ch2 ${VF.g==c[0]?'on':''}" onclick="VF.g='${c[0]}';renderList()">${c[1]}</button>`).join('')}<span class="hg" style="align-self:center">${f.length} आवाज़</span></div>`+(f.length?f.map(([v,i])=>{const on=S.ev&&S.ev.id==v.id;return `<div class="vr ${on?'on':''}" onclick="pickEv(${i})"><span class="vi">${v.g=='female'?'👩':v.g=='male'?'👨':'🎙'}</span><span class="tx"><b>${esc(v.n)}</b><small>${esc([v.g,v.a,v.ag,v.u].filter(Boolean).join(' · '))}</small></span>${v.p?`<button class="pv" onclick="event.stopPropagation();prev(${i})">▶</button>`:''}<span class="vk">${on?'✓':''}</span></div>`}).join(''):'<div class="hg" style="padding:10px">कोई आवाज़ नहीं मिली</div>')}
+function pickEv(i){S.ev={id:EV[i].id,n:EV[i].n};save();renderList();speak(W[0][0])}
+function prev(i){try{speechSynthesis.cancel();if(PL)PL.pause();PL=new Audio(EV[i].p);PL.play()}catch(e){}}
+function useDev(){S.ev=null;save();renderVoices();devSpeak(W[0][0])}
+const ELE=e=>{const c=String(e.message);return c=='401'?'Key गलत है':c=='403'?'Key को Voices → Read की अनुमति दीजिए':'आवाज़ें नहीं ला पाया ('+c+')'};
+async function addKey(){const v=($('#kk').value||'').trim();if(!v)return;try{localStorage.setItem('elkey',v)}catch(e){}toast('⏳ आवाज़ें ला रहा हूँ...');
+try{await loadVoices();toast('✓ '+EV.length+' आवाज़ें मिलीं')}catch(e){try{localStorage.removeItem('elkey')}catch(_){}toast(ELE(e))}renderVoices()}
+async function refVoices(){toast('⏳ अपडेट हो रहा है...');try{await loadVoices();toast('✓ '+EV.length+' आवाज़ें')}catch(e){toast(ELE(e))}renderVoices()}
+function delKey(){try{localStorage.removeItem('elkey');localStorage.removeItem('elv')}catch(e){}EV=[];S.ev=null;save();try{caches.delete('el1')}catch(e){}CA=null;AC.clear();renderVoices()}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s]/gu,'').trim();
 function lev(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
 const same=(a,b)=>{a=norm(a);b=norm(b);return !!a&&((b.length>1&&a.includes(b))||1-lev(a,b)/Math.max(a.length,b.length)>=(L=='zh'?.6:.7))};
@@ -238,7 +262,7 @@ let h=`<div class="hero" style="background:linear-gradient(135deg,${g.g})"><div 
 for(let l=0;l<8;l++){const o=l==0||S.d[l-1],t=tk(l);h+=`<div class="ls ${o?'':'lk'}" ${o?`onclick="learn(${l})"`:''}><div class="num ${S.d[l]?'dn':''}">${S.d[l]?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${t}/25 टिक</small><div class="pb s"><i style="width:${t*4}%"></i></div></div><span class="ch">›</span></div>`}
 A.innerHTML=h}
 function pick(){A.innerHTML=(S.lang?hdr('भाषा चुनिए','home()'):'<div class="pk"><h1>🌍 भाषा सीखो</h1></div>')+`<p class="hg" style="margin:6px 2px 0">आप कौन सी भाषा सीखना चाहते हैं?</p>`+Object.keys(D).map(k=>{const dn=Object.keys((S.p[k]||{d:{}}).d).length;return `<button class="lg" onclick="sel('${k}');home()"><span class="fl">${D[k].f}</span><span class="tx"><b>${D[k].n}</b><small>${D[k].w[0][0]} · 8 सबक · ${dn}/8 पूरे</small></span><span class="ch">›</span></button>`}).join('')}
-function learn(l){warm();A.innerHTML=`<div class="lw"><div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div class="st"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div class="st"><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><div class="acts"><button class="ib" onclick="showVoices()">${VI}</button><button class="ib" onclick="home()">${AR}</button></div></div><div class="cs">`+ids(l).map(card).join('')+`</div></div>`+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
+function learn(l){warm();prefetch(l);A.innerHTML=`<div class="lw"><div class="how"><div class="hl"><div class="ht">सबक ${l+1}: ${T[l]}</div><div class="st"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए</div><div class="st"><i>2</i>फिर नीचे <b>अभ्यास शुरू</b> दबाइए</div></div><div class="acts"><button class="ib" onclick="showVoices()">${VI}</button><button class="ib" onclick="home()">${AR}</button></div></div><div class="cs">`+ids(l).map(card).join('')+`</div></div>`+bar(`<button class="b rd" onclick="rst(${l})">↺ टिक मिटाएँ</button>`,`<button class="b" onclick="prac(${l},-1)">🎤 ${tk(l)>=25?'परीक्षा दें':'अभ्यास शुरू'} ➜</button>`)}
 function rst(l){ids(l).forEach(i=>S.r[i]=0);save();prac(l,0)}
 function prac(l,k){if(k<0){k=[0,1,2,3,4].find(x=>(S.r[l*5+x]||0)<5);if(k===undefined)k=5}if(k>4)return quiz(l,0,0);
 const i=l*5+k,n=S.r[i]||0,w=W[i];S.r[i]=n;
