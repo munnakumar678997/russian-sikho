@@ -110,6 +110,10 @@ button{touch-action:manipulation}.acts{gap:10px}.how .ib{width:44px;height:44px}
 .card .x{min-width:0}.card .mn,.card .hg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-height:700px){.lw .how{margin-top:calc(8px + env(safe-area-inset-top));padding:8px 10px;margin-bottom:0}.how .hr{margin-bottom:2px}.how .ib{width:38px;height:38px;border-radius:12px}.how .ht{font-size:14px}.how .hs2{font-size:11.5px}.lw,.cs{gap:6px}.cs .card{padding:5px 10px}.card .ru{font-size:16px;line-height:1.15}.card .pr{font-size:13px}.card .mn,.card .hg{font-size:11.5px;line-height:1.25;margin-top:1px}.cs .card .sp,.cs .card .lp{width:32px;height:32px;font-size:15px}.cb{gap:4px}}
 @media(max-height:620px){.card .ru{font-size:14.5px}.card .pr{font-size:12px}.card .mn,.card .hg{font-size:10.5px}.cs .card .sp,.cs .card .lp{width:28px;height:28px}.how .ib{width:34px;height:34px}.st1{font-size:11px}}
+.lkb{font-size:12px;line-height:1.5;color:var(--mu);padding:2px 2px 0}
+.b.gr:disabled{background:var(--bd);color:var(--mu);box-shadow:none;font-size:15px;letter-spacing:0}
+.cb button:disabled,.ib:disabled{opacity:.35}
+.ls.lk{opacity:.6}
 </style></head><body><div id="app"></div>
 <script>const $=q=>document.querySelector(q),A=$('#app');
 const RU=[
@@ -239,6 +243,14 @@ const ZH=[
 const mk=a=>a.map((x,i)=>[x[0],x[1],x[2],x[3]||MN[i][0],x[4]||MN[i][1]]);
 const D={ru:{n:'रशियन',f:'🇷🇺',c:'ru-RU',w:RU,g:'#1d4ed8,#7c3aed',a:'#4f46e5'},bn:{n:'बांग्ला',f:'🇧🇩',c:'bn-BD',w:mk(BN),g:'#047857,#0d9488',a:'#059669'},zh:{n:'चीनी',f:'🇨🇳',c:'zh-CN',w:mk(ZH),g:'#b91c1c,#ea580c',a:'#dc2626'}};
 let L,W;
+
+const PM=[['हाँ, धन्यवाद','Yes, thank you'],['नहीं, धन्यवाद','No, thank you'],['माफ़ कीजिए, मुझे समझ नहीं आया','Sorry, I do not understand'],['पानी दीजिए','Water, please'],['मुझे चाय चाहिए','I want tea'],['स्वादिष्ट, धन्यवाद','Delicious, thank you'],['मदद कीजिए, प्लीज़','Help me, please'],['बिना मांस के, प्लीज़','Without meat, please'],['पानी कहाँ है?','Where is the water?'],['सीधे, फिर बाएँ','Straight, then left'],['मेरी तबीयत ख़राब है, मदद कीजिए','I feel sick, help me'],['चाय कितने की है?','How much is the tea?'],['यह महँगा है','This is expensive'],['कैश या कार्ड?','Cash or card?'],['मैं आज काम करता हूँ','I work today'],['तनख़्वाह कब मिलेगी?','When is the salary?'],['ठीक है, समझ गया','OK, understood']];
+const PLV=[1,1,1,2,2,3,3,3,4,4,4,5,5,6,7,7,7];
+const PR=[['Да, спасибо','दा, स्पासीबा','da spaseeba'],['Нет, спасибо','न्येत, स्पासीबा','nyet spaseeba'],['Извините, я не понимаю','इज़विनीते, या न्ये पनिमायू','izvinite ya nye ponimayu'],['Воду, пожалуйста','वोदू, पझालुस्ता','vodu pazhalusta'],['Я хочу чай','या खचू चाय','ya khochu chay'],['Вкусно, спасибо','फ्कूस्ना, स्पासीबा','vkusno spaseeba'],['Помогите, пожалуйста','पमगीते, पझालुस्ता','pomogite pazhalusta'],['Без мяса, пожалуйста','ब्येज़ म्यासा, पझालुस्ता','byez myasa pazhalusta'],['Где вода?','ग्दे वदा','gde voda'],['Прямо, потом налево','प्र्यामा, पतोम नलेवा','pryama potom nalyeva'],['Мне плохо, помогите','म्ने प्लोखा, पमगीते','mnye plokha pomogite'],['Сколько стоит чай?','स्कोल्का स्तोइत चाय','skolka stoit chay'],['Это дорого','एता दोरगा','eta dorogo'],['Наличные или карта?','नालिच्नीये इली कार्ता','nalichniye ili karta'],['Я работаю сегодня','या रबोताऊ सिव्ओद्न्या','ya rabotayu sevodnya'],['Когда зарплата?','क्ग्दा ज़ारप्लाता','kogda zarplata'],['Хорошо, понятно','खराशो, पन्यात्ना','khorasho ponyatna']];
+const PB=[['হ্যাঁ, ধন্যবাদ','ह्याँ, धोन्नोबाद','hyan dhonnobad'],['না, ধন্যবাদ','ना, धोन्नोबाद','na dhonnobad'],['মাফ করবেন, আমি বুঝিনি','माफ़ कोरबेन, आमि बुझिनि','maf korben ami bujhini'],['পানি দিন','पानि दिन','pani din'],['আমি চা চাই','आमि चा चाई','ami cha chai'],['সুস্বাদু, ধন্যবাদ','शुस्वादु, धोन्नोबाद','shushwadu dhonnobad'],['দয়া করে সাহায্য করুন','दोया कोरे शाहाय्यो कोरुन','doya kore shahajjo korun'],['মাংস ছাড়া, দয়া করে','मांगशो छाड़ा, दोया कोरे','mangsho chhara doya kore'],['পানি কোথায়?','पानि कोथाय','pani kothay'],['সোজা, তারপর বামে','शोजा, तारपोर बामे','shoja tarpor bame'],['আমি অসুস্থ, সাহায্য করুন','आमि ओशुस्थो, शाहाय्यो कोरुन','ami oshustho shahajjo korun'],['চা কত টাকা?','चा कोतो टाका','cha koto taka'],['এটা দামি','एटा दामि','eta dami'],['নগদ না কার্ড?','नोगोद ना कार्ड','nogod na card'],['আমি আজ কাজ করি','आमि आज काज कोरि','ami aj kaj kori'],['বেতন কখন?','बेतोन कोखोन','beton kokhon'],['ঠিক আছে, বুঝেছি','ठिक आछे, बुझेछि','thik ache bujhechi']];
+const PZ=[['对，谢谢','दुई, श्ये श्ये','dui xie xie'],['不，谢谢','बू, श्ये श्ये','bu xie xie'],['不好意思，我不懂','बू हाओ यी स, वो बू दोंग','bu hao yisi wo bu dong'],['请给我水','छिंग गेई वो शुई','qing gei wo shui'],['我要茶','वो याओ छा','wo yao cha'],['好吃，谢谢','हाओ छ, श्ये श्ये','hao chi xie xie'],['请帮帮我','छिंग बांग बांग वो','qing bang bang wo'],['不要肉，谢谢','बू याओ रोउ, श्ये श्ये','bu yao rou xie xie','मांस नहीं चाहिए, धन्यवाद','No meat, thank you'],['水在哪里？','शुई ज़ाई ना ली','shui zai na li'],['直走，然后左转','ज्ह ज़ोउ, रान्होउ ज़ुओ ज्वान','zhi zou ranhou zuo zhuan'],['我不舒服，帮帮我','वो बू शू फ़ु, बांग बांग वो','wo bu shu fu bang bang wo'],['茶多少钱？','छा दुओ शाओ छ्येन','cha duo shao qian'],['这个贵','ज़े गे गुई','zhe ge gui'],['现金还是刷卡？','श्येन जिन हाई शी शुआ खा','xian jin hai shi shua ka'],['我今天工作','वो जिन त्येन गोंग ज़ुओ','wo jin tian gong zuo'],['什么时候发工资？','शेन मे शी होउ फा गोंग ज़ी','shenme shihou fa gong zi'],['好的，明白了','हाओ दे, मिंग बाई ले','hao de ming bai le']];
+[['ru',PR],['bn',PB],['zh',PZ]].forEach(([k,a])=>a.forEach((x,j)=>D[k].w.push([x[0],x[1],x[2],x[3]||PM[j][0],x[4]||PM[j][1]])));
+const PHI=PLV.map((lv,j)=>({i:40+j,lv}));
 const T=['नमस्ते और शुक्रिया','हाँ, ना, समझना','खाना','खाना, बाथरूम, मदद','रास्ता और तबीयत','पैसे और दाम','कार्ड और काम','समय और जवाब'];
 let S;try{S=JSON.parse(localStorage.getItem('ru2'))}catch(e){}S=S||{};
 if(S.d&&!S.p)S={lang:'ru',p:{ru:{d:S.d,r:S.r||{}}}};S.p=S.p||{};
@@ -250,7 +262,9 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ids=l=>[0,1,2,3,4].map(i=>l*5+i);
-const mt=i=>W[i][3].split(',')[0].replace(/\(.*?\)/g,'').replace(/\.\.\./g,'').replace(/\s+/g,' ').trim();
+const mt=i=>i>=40?W[i][3].replace(/\s+/g,' ').trim():W[i][3].split(',')[0].replace(/\(.*?\)/g,'').replace(/\.\.\./g,'').replace(/\s+/g,' ').trim();
+const tok=t=>t.replace(/[,?!.।]/g,'').trim().split(/\s+/);
+const locked=l=>!(l==0||S.d[l-1]);let LK=false;
 const mm=t=>{const p=t.split(', ');return `<b class="m1">${p[0]}</b>`+(p.length>1?', <b>'+p.slice(1).join(', ')+'</b>':'')};
 const EM=['👋','🤝','🙏','😊','🙇','✅','❌','🤷','🔁','📛','🤤','💧','🍞','🍵','🍚','🥩','🥗','😋','🚻','🆘','⬅️','➡️','⬆️','📍','🤒','🏷️','💸','🪙','💰','💵','💳','🛠️','👷','👔','🧾','🕒','📅','🌅','👍','💡'];
 const AVS=['🧔','👩‍🦰','🐻','👨‍🦱','🦊','🧓','👧'];
@@ -296,7 +310,7 @@ if(tk!==TOK)return;
 try{if(!langVoices(LC[lg]).length&&!NV[lg]&&speechSynthesis.getVoices().length){NV[lg]=1;toast('इस फ़ोन में '+(lg=='hi'?'हिंदी':D[lg].n)+' की आवाज़ नहीं मिली। Settings → Text-to-speech से डाउनलोड करें')}}catch(e){}
 await new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=LC[lg];u.rate=rate||.8;const v=vfor(LC[lg]);if(v)u.voice=v;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,12000)}catch(e){res()}});
 if(tk===TOK)await sleep(120)}
-function speak(t,rate){stopAll();say(t,L,rate)}
+function speak(t,rate){if(LK){toast('🔒 यह सबक बंद है। पहले पिछला सबक पूरा कीजिए');return}stopAll();say(t,L,rate)}
 function speakHi(t){stopAll();say(t,'hi',.9)}
 const cheer=()=>speakHi('बढ़िया');
 const DLOK={},DLB={};let DLT=0;
@@ -306,9 +320,9 @@ function updDl(n,t){const b=$('#dlb');if(b){b.style.width=(n/t*100)+'%';$('#dln'
 function hideDl(){const d=$('#dl');if(d)d.remove()}
 function cancelDl(){DLT++;hideDl()}
 async function dlAll(){if(!(S.ev&&KEY()&&L))return;const id=S.ev.id,fk=id+'|'+L;if(DLOK[fk]||Date.now()-(DLB[fk]||0)<60000)return;const tk=++DLT,seen=new Set(),miss=[];
-for(let i=0;i<W.length;i++){for(const [t,lg] of [[W[i][0],L],[mt(i),'hi']]){const ck=id+'|'+lg+'|'+t;if(!t||seen.has(ck))continue;seen.add(ck);if(!(await elHas(ck)))miss.push({t,lg})}}
+for(let i=0;i<W.length;i++){for(const [t,lg] of (i<40?[[W[i][0],L],[mt(i),'hi']]:[[W[i][0],L]])){const ck=id+'|'+lg+'|'+t;if(!t||seen.has(ck))continue;seen.add(ck);if(!(await elHas(ck)))miss.push({t,lg})}}
 
-if(!(await elHas(id+'|hi|बढ़िया')))miss.push({t:'बढ़िया',lg:'hi'});if(tk!==DLT)return;if(!miss.length){DLOK[fk]=1;return}
+for(const w of ['बढ़िया','सही','गलत'])if(!(await elHas(id+'|hi|'+w)))miss.push({t:w,lg:'hi'});if(tk!==DLT)return;if(!miss.length){DLOK[fk]=1;return}
 const total=miss.length;let done=0,fail=0,stop=false;showDl(total);
 const worker=async()=>{while(miss.length&&!stop&&tk===DLT){const j=miss.shift();try{await elGet(j.t,j.lg)}catch(e){fail++;const c=String(e.message);if(['401','429','402'].includes(c)){stop=true;toast(c=='401'?'ElevenLabs Key गलत है':'ElevenLabs का क्रेडिट/लिमिट खत्म')}}done++;if(tk===DLT)updDl(done,total)}};
 await Promise.all([worker(),worker(),worker()]);if(tk!==DLT)return;hideDl();if(!fail&&!stop)DLOK[fk]=1;else{DLB[fk]=Date.now();if(!stop)toast('कुछ आवाज़ें नहीं आ पाईं। नेट जाँचकर फिर कोशिश करें')}}
@@ -348,27 +362,34 @@ async function refVoices(){toast('⏳ अपडेट हो रहा है...
 function delKey(){try{localStorage.removeItem('elkey');localStorage.removeItem('elv')}catch(e){}EV=[];S.ev=null;save();try{caches.delete('el1')}catch(e){}CA=null;AC.clear();renderVoices()}
 let AX=null;function beep(ok){try{AX=AX||new(window.AudioContext||window.webkitAudioContext)();const o=AX.createOscillator(),g=AX.createGain(),t=AX.currentTime;o.type='sine';g.gain.value=.07;o.connect(g);g.connect(AX.destination);if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}else o.frequency.setValueAtTime(170,t);o.start(t);o.stop(t+(ok?.22:.22))}catch(e){}if(!ok)try{navigator.vibrate(60)}catch(e){}}
 /* ---------- होम / भाषा ---------- */
-function home(){stopAll();X=null;const dn=Object.keys(S.d).length,g=D[L];
+function home(){LK=false;stopAll();X=null;const dn=Object.keys(S.d).length,g=D[L];
 let h=`<div class="hero" style="background:linear-gradient(135deg,${g.g})"><div class="hb"><button class="sw" onclick="pick()">🌍 भाषा बदलें</button><button class="sw sv" onclick="showVoices()">🗣 ${S.ev?esc(S.ev.n.split(' - ')[0]):'वॉइस ओवर चुनें'}</button></div><div style="font-size:30px">${g.f}</div><h1>${g.n} सीखो</h1><p>रोज़ 5 शब्द · काम की बातचीत</p><div class="pb"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 सबक पूरे · ⭐ ${S.xp||0} XP</small></div>`;
-for(let l=0;l<8;l++){const o=l==0||S.d[l-1],d=S.d[l];h+=`<div class="ls ${o?'':'lk'}" ${o?`onclick="learn(${l})"`:''}><div class="num ${d?'dn':''}">${d?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${d?'पूरा ✓':o?'शुरू करें':'बंद'}</small><div class="pb s"><i style="width:${d?100:0}%"></i></div></div><span class="ch">›</span></div>`}
+for(let l=0;l<8;l++){const o=l==0||S.d[l-1],d=S.d[l];h+=`<div class="ls ${o?'':'lk'}" onclick="learn(${l})"><div class="num ${d?'dn':''}">${d?'✓':o?l+1:'🔒'}</div><div class="lm"><b>${T[l]}</b><small>5 शब्द · ${d?'पूरा ✓':o?'शुरू करें':'बंद'}</small><div class="pb s"><i style="width:${d?100:0}%"></i></div></div><span class="ch">›</span></div>`}
 A.innerHTML=h;dlAll()}
-function pick(){stopAll();A.innerHTML=(S.lang?hdr('भाषा चुनिए','home()'):'<div class="pk"><h1>🌍 भाषा सीखो</h1></div>')+`<p class="hg" style="margin:6px 2px 0">आप कौन सी भाषा सीखना चाहते हैं?</p>`+Object.keys(D).map(k=>{const dn=Object.keys((S.p[k]||{d:{}}).d).length;return `<button class="lg" onclick="sel('${k}');home()"><span class="fl">${D[k].f}</span><span class="tx"><b>${D[k].n}</b><small>${D[k].w[0][0]} · 8 सबक · ${dn}/8 पूरे</small></span><span class="ch">›</span></button>`}).join('')}
+function pick(){LK=false;stopAll();A.innerHTML=(S.lang?hdr('भाषा चुनिए','home()'):'<div class="pk"><h1>🌍 भाषा सीखो</h1></div>')+`<p class="hg" style="margin:6px 2px 0">आप कौन सी भाषा सीखना चाहते हैं?</p>`+Object.keys(D).map(k=>{const dn=Object.keys((S.p[k]||{d:{}}).d).length;return `<button class="lg" onclick="sel('${k}');home()"><span class="fl">${D[k].f}</span><span class="tx"><b>${D[k].n}</b><small>${D[k].w[0][0]} · 8 सबक · ${dn}/8 पूरे</small></span><span class="ch">›</span></button>`}).join('')}
 /* ---------- सबक का पेज (शब्द देखो/सुनो) ---------- */
-function card(i){const w=W[i];return `<div class="card" id="c${i}"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]} <span class="hg">· ${w[2]}</span></div><div class="mn">मतलब: ${mm(w[3])}</div><div class="hg">English: ${mm(w[4])}</div></div><div class="cb"><button class="sp" onclick="speak(W[${i}][0])">🔊</button><button class="lp" data-i="${i}" onclick="loopWord(${i})">${PLAY}</button></div></div>`}
-function learn(l){stopAll();X=null;warm();A.innerHTML=`<div class="lw"><div class="how"><div class="hr"><div class="hl"><div class="ht">सबक ${l+1}</div><div class="hs2">${T[l]}</div></div><div class="acts"><button class="ib ap" onclick="autoPlay(${l})">${AUTO}</button><button class="ib" onclick="home()">${AR}</button></div></div><div class="st1"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए<i>2</i>फिर <b>सबक शुरू करें</b></div></div><div class="cs">`+ids(l).map(card).join('')+`</div></div>`+bar('',`<button class="b gr big" onclick="startL(${l})">सबक शुरू करें</button>`)}
-async function loopWord(i){if(LW===i){stopAll();return}stopAll();LW=i;syncPlay();wake(true);const tk=TOK,w=W[i][0];while(tk===TOK){await say(w);if(tk!==TOK)break;await sleep(1000)}}
-async function autoPlay(l){if(AP){stopAll();return}stopAll();AP=true;syncPlay();wake(true);const tk=TOK;toast('▶ शब्द और उसका मुख्य मतलब बार-बार चलेगा। रोकने के लिए फिर दबाइए');
+function card(i,lk){const w=W[i],d=lk?' disabled':'';return `<div class="card" id="c${i}"><div class="x"><div class="ru">${w[0]}</div><div class="pr">${w[1]} <span class="hg">· ${w[2]}</span></div><div class="mn">मतलब: ${mm(w[3])}</div><div class="hg">English: ${mm(w[4])}</div></div><div class="cb"><button class="sp"${d} onclick="speak(W[${i}][0])">🔊</button><button class="lp"${d} data-i="${i}" onclick="loopWord(${i})">${PLAY}</button></div></div>`}
+function learn(l){stopAll();X=null;const lk=locked(l);LK=lk;if(!lk)warm();A.innerHTML=`<div class="lw"><div class="how"><div class="hr"><div class="hl"><div class="ht">सबक ${l+1}${lk?' 🔒':''}</div><div class="hs2">${T[l]}</div></div><div class="acts"><button class="ib ap"${lk?' disabled':''} onclick="autoPlay(${l})">${AUTO}</button><button class="ib" onclick="home()">${AR}</button></div></div>${lk?'<div class="lkb">🔒 यह सबक अभी बंद है। शब्द देख सकते हैं, पर खेल और आवाज़ बंद हैं।</div>':'<div class="st1"><i>1</i>हर शब्द पर <b>🔊</b> दबाकर सुनिए<i>2</i>फिर <b>सबक शुरू करें</b></div>'}</div><div class="cs">`+ids(l).map(i=>card(i,lk)).join('')+`</div></div>`+bar('',lk?`<button class="b gr big" disabled>🔒 पहले पिछला सबक पूरा कीजिए</button>`:`<button class="b gr big" onclick="startL(${l})">सबक शुरू करें</button>`)}
+async function loopWord(i){if(LK){toast('🔒 यह सबक बंद है। पहले पिछला सबक पूरा कीजिए');return}if(LW===i){stopAll();return}stopAll();LW=i;syncPlay();wake(true);const tk=TOK,w=W[i][0];while(tk===TOK){await say(w);if(tk!==TOK)break;await sleep(1000)}}
+async function autoPlay(l){if(LK){toast('🔒 यह सबक बंद है। पहले पिछला सबक पूरा कीजिए');return}if(AP){stopAll();return}stopAll();AP=true;syncPlay();wake(true);const tk=TOK;toast('▶ शब्द और उसका मुख्य मतलब बार-बार चलेगा। रोकने के लिए फिर दबाइए');
 while(tk===TOK){for(const i of ids(l)){if(tk!==TOK)break;mark(i);await say(W[i][0]);if(tk!==TOK)break;await sleep(750);await say(mt(i),'hi');if(tk!==TOK)break;await sleep(1100)}}}
 /* ---------- डुओलिंगो जैसा सबक ---------- */
-function buildQ(l){const w=ids(l),q=w.map(i=>({t:'intro',w:i}));q.push({t:'match',ids:w});const tail=[];
-shuffle(w).forEach((i,n)=>tail.push(n%2?{t:'listen',w:i}:{t:'tr',w:i,dir:'h2t'}));
-shuffle(w).slice(0,3).forEach(i=>tail.push({t:'tr',w:i,dir:'t2h'}));
-shuffle(w.filter(i=>mt(i).split(' ').length>1)).slice(0,2).forEach(i=>tail.push({t:'tiles',w:i,dir:'t2h'}));
-shuffle(w.filter(i=>W[i][2].trim().split(/\s+/).length>1)).slice(0,2).forEach(i=>tail.push({t:'tiles',w:i,dir:'h2t'}));
-return q.concat(shuffle(tail))}
-const pool=()=>[...Array((X.l+1)*5).keys()];
-function pickOpts(w,n,key){const seen=new Set([key(w)]),o=[w];for(const i of shuffle(pool())){if(o.length>=n)break;if(i==w)continue;const k=key(i);if(seen.has(k))continue;seen.add(k);o.push(i)}return shuffle(o)}
-function startL(l){stopAll();const q=buildQ(l);X={l,q,i:0,done:0,total:q.length,n0:q.length,bad:0};render()}
+function buildQ(l){const own=ids(l),q=own.map(i=>({t:'intro',w:i}));q.push({t:'match',ids:own});const rest=[];
+shuffle(own).forEach((i,n)=>rest.push(n%2?{t:'listen',w:i}:{t:'tr',w:i,dir:'h2t'}));
+shuffle(own).slice(0,3).forEach(i=>rest.push({t:'tr',w:i,dir:'t2h'}));
+for(let k=0;k<Math.min(2*l,10);k++){const i=own[(k*2)%5];rest.push(k%2?{t:'listen',w:i}:{t:'tr',w:i,dir:'t2h'})}
+shuffle(own.filter(i=>tok(mt(i)).length>1)).slice(0,2).forEach(i=>rest.push({t:'tiles',w:i,dir:'t2h'}));
+shuffle(own.filter(i=>tok(W[i][2]).length>1)).slice(0,2).forEach(i=>rest.push({t:'tiles',w:i,dir:'h2t'}));
+for(let p=0;p<l;p++){const cnt=l<=2?3:2;shuffle(ids(p)).slice(0,cnt).forEach((i,n)=>rest.push([{t:'tr',w:i,dir:'h2t'},{t:'listen',w:i},{t:'tr',w:i,dir:'t2h'}][n%3]))}
+if(l>=1){const old=[];for(let p=0;p<l;p++)old.push(...ids(p));rest.push({t:'match',ids:shuffle(old).slice(0,5)})}
+const ph=PHI.filter(p=>p.lv<=l),pe=[];
+ph.filter(p=>p.lv==l).forEach(p=>pe.push({t:'tr',w:p.i,dir:'t2h'},{t:'tiles',w:p.i,dir:(p.i%2)?'h2t':'t2h'}));
+shuffle(ph.filter(p=>p.lv<l)).slice(0,2).forEach(p=>pe.push({t:'tiles',w:p.i,dir:Math.random()<.5?'t2h':'h2t'}));
+pe.sort((a,b)=>tok(W[a.w][2]).length-tok(W[b.w][2]).length);
+return q.concat(shuffle(rest),pe)}
+const pool=w=>w>=40?PHI.filter(p=>p.lv<=X.l).map(p=>p.i):[...Array((X.l+1)*5).keys()];
+function pickOpts(w,n,key){const seen=new Set([key(w)]),o=[w];for(const i of shuffle(pool(w))){if(o.length>=n)break;if(i==w)continue;const k=key(i);if(seen.has(k))continue;seen.add(k);o.push(i)}return shuffle(o)}
+function startL(l){if(locked(l)){toast('🔒 पहले पिछला सबक पूरा कीजिए');return}LK=false;stopAll();const q=buildQ(l);X={l,q,i:0,done:0,total:q.length,n0:q.length,bad:0};render()}
 function quitX(){if($('#qm'))return;const d=document.createElement('div');d.id='qm';d.className='dlo';d.innerHTML='<div class="dlc"><div class="dli">😟</div><b>सबक बीच में छोड़ें?</b><div class="hg" style="line-height:1.45">अभी छोड़ा तो इस सबक की प्रगति नहीं बचेगी।</div><button class="gb" style="margin-top:18px" onclick="$(\'#qm\').remove()">सबक जारी रखें</button><button class="gb quit" onclick="$(\'#qm\').remove();learn(X.l)">छोड़ दें</button></div>';document.body.appendChild(d)}
 const topbar=()=>`<div class="xt"><button class="xx" onclick="quitX()">✕</button><div class="xp"><i id="xpb" style="width:${X.done/X.total*100}%"></i></div></div>`;
 const updP=()=>{const b=$('#xpb');if(b)b.style.width=(X.done/X.total*100)+'%'};
@@ -385,9 +406,9 @@ function vListen(e){e.o=pickOpts(e.w,4,i=>W[i][2]);return `<div class="q">सु
 function vMatch(e){e.L=shuffle(e.ids);e.R=shuffle(e.ids);X.ma=null;X.mb=null;X.mc=0;
 return `<div class="q">शब्दों को मिलाएँ</div><div class="mg"><div class="mcol">${e.L.map(i=>`<button class="mi" id="a${i}" onclick="pickM('a',${i})"><span>${cap(W[i][2])}<small>${W[i][1]}</small></span></button>`).join('')}</div><div class="mcol">${e.R.map(i=>`<button class="mi" id="b${i}" onclick="pickM('b',${i})">${esc(mt(i))}</button>`).join('')}</div></div>`}
 function vTiles(e){const w=W[e.w];let exp,ex,head;const av=`<span class="av2">${AVS[X.i%AVS.length]}</span>`;
-const ext=(key)=>{const out=[];for(const i of shuffle(pool())){if(i==e.w)continue;for(const t of key(i))if(!exp.includes(t)&&!out.includes(t))out.push(t);if(out.length>=2)break}return out.slice(0,2)};
-if(e.dir=='t2h'){exp=mt(e.w).split(' ');ex=ext(i=>mt(i).split(' '));head=`<div class="bub">${spkBtn(e.w).replace('class="spk"','class="spk sm"')}<span>${cap(w[2])}<small>${w[1]}</small></span></div>`}
-else{exp=w[2].trim().split(/\s+/);ex=ext(i=>W[i][2].trim().split(/\s+/));head=`<div class="bub"><span>${esc(mt(e.w))}</span></div>`}
+const ext=(key)=>{const out=[];for(const i of shuffle(pool(0))){if(i==e.w)continue;for(const t of key(i))if(!exp.includes(t)&&!out.includes(t))out.push(t);if(out.length>=2)break}return out.slice(0,2)};
+if(e.dir=='t2h'){exp=tok(mt(e.w));ex=ext(i=>tok(mt(i)));head=`<div class="bub">${spkBtn(e.w).replace('class="spk"','class="spk sm"')}<span>${cap(w[2])}<small>${w[1]}</small></span></div>`}
+else{exp=tok(w[2]);ex=ext(i=>tok(W[i][2]));head=`<div class="bub"><span>${esc(mt(e.w))}</span></div>`}
 e.exp=exp.join(' ');X.bank=shuffle(exp.concat(ex)).map((t,k)=>({id:k,t}));X.ans=[];
 return `<div class="q">इस वाक्य का अनुवाद करें</div><div class="sc">${av}${head}</div><div class="ans" id="ans"></div><div class="bank" id="bank"></div>`}
 function drawT(){const a=$('#ans'),b=$('#bank');if(!a)return;a.innerHTML=X.ans.map(id=>`<button class="tl" onclick="tileTap(${id})">${esc(X.bank[id].t)}</button>`).join('');
@@ -402,12 +423,15 @@ X.st=ok?'ok':'bad';beep(ok);if(!ok)miss(e);setFb();if(ok)cheer()}
 function pickI(i){if(X.st!='ask')return;const e=X.e,b=$('#i'+i);
 if(i==e.w){X.st='ok';b.classList.add('good');document.querySelectorAll('.ob').forEach(x=>{if(x!==b)x.classList.add('dim')});X.msg=`${esc(cap(W[e.w][2]))} = ${esc(mt(e.w))}`;beep(1);setFb();if(e.t=='tr'&&e.dir=='h2t')speak(W[e.w][0]);else cheer()}
 else{b.classList.add('dim','shake');beep(0);miss(e)}}
-function pickM(s,i){if(X.st!='ask')return;const e=X.e,el=$('#'+s+i);if(!el||el.classList.contains('gone'))return;if(s=='a')speak(W[i][0]);else speakHi(mt(i));
+function pickM(s,i){if(X.st!='ask')return;const e=X.e,el=$('#'+s+i);if(!el||el.classList.contains('gone'))return;
 const k='m'+s;if(X[k]===i){X[k]=null;el.classList.remove('on');return}
 document.querySelectorAll('.mi[id^='+s+']').forEach(b=>b.classList.remove('on'));X[k]=i;el.classList.add('on');
 if(X.ma!=null&&X.mb!=null){const a=X.ma,b=X.mb;X.ma=X.mb=null;
-if(a==b){['a','b'].forEach(p=>{const q=$('#'+p+a);q.classList.remove('on');q.classList.add('gone')});beep(1);X.mc++;if(X.mc==e.ids.length){X.st='ok';X.msg='';setFb()}}
-else{[$('#a'+a),$('#b'+b)].forEach(q=>{q.classList.remove('on');q.classList.add('shake');setTimeout(()=>q.classList.remove('shake'),400)});beep(0)}}}
+if(a==b){['a','b'].forEach(p=>{const q=$('#'+p+a);q.classList.remove('on');q.classList.add('gone')});beep(1);X.mc++;
+(async()=>{stopAll();const tk=TOK;await say(mt(a),'hi');if(tk===TOK)await say('सही','hi',.9)})();
+if(X.mc==e.ids.length){X.st='ok';X.msg='';setFb()}}
+else{[$('#a'+a),$('#b'+b)].forEach(q=>{q.classList.remove('on');q.classList.add('shake');setTimeout(()=>q.classList.remove('shake'),400)});beep(0);speakHi('गलत')}}
+else if(s=='a')speak(W[i][0])}
 function setFb(){const f=$('#fbw');if(!f||!X)return;const e=X.e;let h;
 if(X.st=='ask'){const chk=e.t=='intro'||e.t=='tiles';h=`<div class="fbar"><div class="in"><button class="gb" id="cb" ${X.ready?'':'disabled'} onclick="${chk?'check()':''}">${chk?'चेक करें':'जारी रखें'}</button></div></div>`}
 else if(X.st=='ok')h=`<div class="fbar ok"><div class="in"><div class="ft"><span class="fi">✓</span>बढ़िया!</div>${X.msg?`<div class="fs">${X.msg}</div>`:''}<button class="gb" onclick="next()">जारी रखें</button></div></div>`;
