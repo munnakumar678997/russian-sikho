@@ -210,7 +210,7 @@ async function wake(on){try{if(on&&navigator.wakeLock&&!WL){WL=await navigator.w
 function mark(i){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hl',c.id=='c'+i))}
 function syncPv(){document.querySelectorAll('.pv').forEach(b=>{const on=PVI===b.dataset.k;b.classList.toggle('on',on);b.innerHTML=on?PAUSE:PLAY})}
 function syncPlay(){document.querySelectorAll('.lp').forEach(b=>{const on=LW===+b.dataset.i;b.classList.toggle('on',on);b.innerHTML=on?PAUSE:PLAY});const a=document.querySelector('.ap');if(a){a.classList.toggle('on',AP);a.innerHTML=AP?PAUSE:AUTO}syncPv()}
-function stopAll(){TOK++;LW=null;AP=false;PVI=null;try{speechSynthesis.cancel()}catch(e){}try{if(PL){PL.pause();PL=null}}catch(e){}wake(false);try{KA(false)}catch(e){}try{mark(-1);syncPlay()}catch(e){}}
+function stopAll(){TOK++;LW=null;AP=false;PVI=null;try{speechSynthesis.cancel()}catch(e){}try{if(PL){PL.pause();PL=null}}catch(e){}try{if(PA)PA.pause()}catch(e){}wake(false);try{KA(false)}catch(e){}try{mark(-1);syncPlay()}catch(e){}}
 const KEY=()=>{try{return localStorage.getItem('elkey')||''}catch(e){return''}};
 let EV=[];try{EV=JSON.parse(localStorage.getItem('elv'))||[]}catch(e){}
 const MD={ru:['eleven_multilingual_v2','eleven_flash_v2_5'],zh:['eleven_multilingual_v2','eleven_flash_v2_5'],hi:['eleven_multilingual_v2','eleven_flash_v2_5'],en:['eleven_multilingual_v2','eleven_flash_v2_5'],bn:['eleven_v4','eleven_v3']};
@@ -317,10 +317,21 @@ let h=`<div class="lw"><div class="how" style="position:sticky;top:calc(6px + en
 for(let l=0;l<T.length;l++)h+=`<div class="sec">पाठ ${l+1} · ${T[l]}</div>`+ids(l).map(i=>card(i,false)).join('');
 if(W.length>NW){h+=`<div class="sec">काम के वाक्य</div>`;for(let i=NW;i<W.length;i++)h+=card(i,false)}
 A.innerHTML=h+`</div></div>`;try{window.scrollTo(0,0)}catch(e){}}
+let PA=null,GBAD=0;
+const GL={ru:'ru',bn:'bn',zh:'zh-CN',en:'en',hi:'hi'};
+function playOn(src){return new Promise((res,rej)=>{const a=PA;let dn=0;const to=setTimeout(()=>fin(new Error('timeout')),25000);
+const fin=e=>{if(dn)return;dn=1;clearTimeout(to);a.onended=a.onerror=null;if(e){try{a.pause()}catch(x){}rej(e)}else res()};
+a.onended=()=>fin();a.onerror=()=>fin(new Error('audio'));a.src=src;a.play().catch(fin)})}
+async function listSay(t,lg,tk){
+if(S.ev&&KEY()&&Date.now()-ELBAD>30000){try{const b=await elGet(t,lg);if(tk!==TOK)return;await playOn(URL.createObjectURL(b));await sleep(120);return}catch(e){if(tk!==TOK)return;ELBAD=Date.now()}}
+if(tk!==TOK)return;
+if(Date.now()-GBAD>60000){try{await playOn('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+GL[lg]+'&q='+encodeURIComponent(t));await sleep(120);return}catch(e){if(tk!==TOK)return;GBAD=Date.now()}}
+if(tk!==TOK)return;await say(t,lg,null,1)}
 async function listPlay(){if(AP){stopAll();return}stopAll();AP=true;syncPlay();KA(true);const tk=TOK;
+PA=PA||new Audio();try{PA.src=silentWav();PA.play().catch(()=>{})}catch(e){}
 toast('▶ सारे शब्द और उनके मतलब एक के बाद एक चलेंगे। रोकने के लिए फिर दबाइए');
 while(tk===TOK){for(let i=0;i<W.length;i++){if(tk!==TOK)break;mark(i);try{document.getElementById('c'+i).scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
-await say(W[i][0]);if(tk!==TOK)break;await sleep(750);await say(mt(i),'hi');if(tk!==TOK)break;await sleep(1100)}}}
+await listSay(W[i][0],L,tk);if(tk!==TOK)break;await sleep(750);await listSay(mt(i),'hi',tk);if(tk!==TOK)break;await sleep(1100)}}}
 /* ---------- डुओलिंगो जैसा सबक ---------- */
 function buildQ(l,j){const own=j<3?cids(l,'nce'[j]):ids(l),d=l*4+j,q=[],rest=[];
 const mix=i=>[{t:'tr',w:i,dir:'h2t'},{t:'listen',w:i},{t:'tr',w:i,dir:'t2h'}];
