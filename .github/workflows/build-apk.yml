@@ -27,11 +27,25 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Use backup download server
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'EOF'
+          allprojects {
+            buildscript { repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+            repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } }
+          }
+          EOF
       - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for i in 1 2 3; do
+            ./gradlew assembleDebug && exit 0
+            echo "Retry $i after wait"
+            sleep 60
+          done
+          exit 1
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
