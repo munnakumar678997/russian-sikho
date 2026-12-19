@@ -1,0 +1,8 @@
+{
+  "appId": "com.rusgo.bhashasikho",
+  "appName": "RusGo",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
